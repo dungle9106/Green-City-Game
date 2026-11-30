@@ -1,0 +1,29 @@
+<section id="dieukhien" data-transition="fade" style="background:#FBFCF8;color:#16302B;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-size:64px;font-weight:700;line-height:1.1">Người chơi điều khiển lượt</h2>
+<div style="display:flex;gap:48px">
+<div style="flex:1;display:flex;flex-direction:column">
+<table style="font-size:28px;color:#16302B">
+<tr><th style="width:34%;text-align:left">Thao tác</th><th style="width:66%;text-align:left">Tác dụng</th></tr>
+<tr><td>SPACE / nút ⏸</td><td>Tạm dừng: tốc độ = 0, vẫn được xây</td></tr>
+<tr><td>Nút x1 · x2 · x4</td><td>Nhân thời gian, lượt chạy nhanh hơn</td></tr>
+<tr><td>N / “Lượt tiếp”</td><td>Gọi _advance() ngay, không chờ 5 giây</td></tr>
+<tr><td>Đồng hồ vòng</td><td>Thời gian còn lại = lượt còn lại × 5 giây</td></tr>
+<tr><td>Sự cố rò rỉ</td><td>Lượt dừng lại tới khi người chơi quyết định</td></tr>
+</table>
+</div>
+<div style="width:700px;display:flex;flex-direction:column;gap:4px;background:#16302B;padding:36px;border-radius:20px;font-family:'JetBrains Mono', 'Courier New', monospace">
+<p style="font-size:24px;color:#9FD38A">game/app.py – PlayScene._advance</p>
+<p style="font-size:24px;color:#F4F7F0">if c.finished or c.events.pending_decision:</p>
+<p style="font-size:24px;color:#F4F7F0">&#160;&#160;&#160;&#160;return&#160;&#160;# đã kết thúc / chờ quyết định</p>
+<p style="font-size:24px;color:#F4F7F0">c.step()</p>
+<p style="font-size:24px;color:#F4F7F0">for kind, m in c.messages:</p>
+<p style="font-size:24px;color:#F4F7F0">&#160;&#160;&#160;&#160;# thông báo sự kiện, bản vẽ mới</p>
+<p style="font-size:24px;color:#F4F7F0">ACH.check(c, profile)&#160;&#160;# thành tựu</p>
+<p style="font-size:24px;color:#F4F7F0">if c.finished:</p>
+<p style="font-size:24px;color:#F4F7F0">&#160;&#160;&#160;&#160;rec = storage.record_result(...)</p>
+<p style="font-size:24px;color:#F4F7F0">&#160;&#160;&#160;&#160;storage.api_submit(rec, ...)</p>
+<p style="font-size:24px;color:#F4F7F0">&#160;&#160;&#160;&#160;goto(SummaryScene(...))</p>
+</div>
+</div>
+<aside>Người chơi có toàn quyền với nhịp lượt. Phím SPACE tạm dừng, lúc này vẫn xây được để suy nghĩ kỹ. Ba nút tốc độ nhân thời gian. Phím N hoặc nút Lượt tiếp gọi thẳng _advance mà không chờ. Đồng hồ vòng ở góc phải đếm ngược. Khi có sự cố rò rỉ chất thải, lượt dừng lại cho tới khi người chơi chọn chi tiền xử lý hay bỏ qua. Bên phải là hàm _advance: chạy City.step, hiện thông báo, kiểm tra thành tựu; nếu ván đã kết thúc thì lưu kết quả, gửi lên API và chuyển sang màn tổng kết.</aside>
+</section>

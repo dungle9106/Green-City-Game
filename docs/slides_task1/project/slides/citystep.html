@@ -1,0 +1,32 @@
+<section id="citystep" data-transition="fade" style="background:#F4F7F0;color:#16302B;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-size:64px;font-weight:700;line-height:1.1">Bên trong một lượt: <span style="color:#2F7A3B">City.step()</span></h2>
+<div style="display:flex;gap:48px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:29px;line-height:1.35"><b style="color:#2F7A3B">1</b>&#160;&#160;Tính lại điện, phát thải, điểm lá, độ vui</p>
+<p style="font-size:29px;line-height:1.35"><b style="color:#2F7A3B">2</b>&#160;&#160;Tăng lượt; cộng thu nhập ròng và vật liệu</p>
+<p style="font-size:29px;line-height:1.35"><b style="color:#2F7A3B">3</b>&#160;&#160;CO₂ = CO₂ × 0.85 + phát thải − hấp thụ</p>
+<p style="font-size:29px;line-height:1.35"><b style="color:#2F7A3B">4</b>&#160;&#160;Rác cộng phần phát sinh, trừ phần xử lý</p>
+<p style="font-size:29px;line-height:1.35"><b style="color:#2F7A3B">5</b>&#160;&#160;Dân số dịch 30% về mức mục tiêu</p>
+<p style="font-size:29px;line-height:1.35"><b style="color:#2F7A3B">6</b>&#160;&#160;Công trình mất độ bền, về 0% là hỏng</p>
+<p style="font-size:29px;line-height:1.35"><b style="color:#2F7A3B">7</b>&#160;&#160;Chính sách đếm trễ, sự kiện ngẫu nhiên theo seed</p>
+<p style="font-size:29px;line-height:1.35"><b style="color:#2F7A3B">8</b>&#160;&#160;Ghi lịch sử cho dashboard, rồi kiểm tra thắng/thua</p>
+</div>
+<div style="width:760px;display:flex;flex-direction:column;gap:4px;background:#16302B;padding:36px;border-radius:20px;font-family:'JetBrains Mono', 'Courier New', monospace">
+<p style="font-size:24px;color:#9FD38A">game/city.py (rút gọn)</p>
+<p style="font-size:25px;color:#F4F7F0">def step(self):</p>
+<p style="font-size:25px;color:#F4F7F0">&#160;&#160;&#160;&#160;self.recompute()</p>
+<p style="font-size:25px;color:#F4F7F0">&#160;&#160;&#160;&#160;self.turn += 1</p>
+<p style="font-size:25px;color:#F4F7F0">&#160;&#160;&#160;&#160;self.money += self.net_income</p>
+<p style="font-size:25px;color:#F4F7F0">&#160;&#160;&#160;&#160;self.mat += self.mat_income</p>
+<p style="font-size:25px;color:#F4F7F0">&#160;&#160;&#160;&#160;self.co2 = co2*0.85 + emis - absorb</p>
+<p style="font-size:25px;color:#F4F7F0">&#160;&#160;&#160;&#160;self.waste += gen - proc</p>
+<p style="font-size:25px;color:#F4F7F0">&#160;&#160;&#160;&#160;self.pop += (target - pop) * 0.3</p>
+<p style="font-size:25px;color:#F4F7F0">&#160;&#160;&#160;&#160;for b in grid: b.cond -= wear</p>
+<p style="font-size:25px;color:#F4F7F0">&#160;&#160;&#160;&#160;self.policies.step()</p>
+<p style="font-size:25px;color:#F4F7F0">&#160;&#160;&#160;&#160;self.events.step(self)</p>
+<p style="font-size:25px;color:#F4F7F0">&#160;&#160;&#160;&#160;self.history[...].append(...)</p>
+<p style="font-size:25px;color:#F4F7F0">&#160;&#160;&#160;&#160;self.check_end()</p>
+</div>
+</div>
+<aside>City.step() là trái tim của Task 1. Mỗi lần gọi là một lượt: tính lại chỉ số, cộng tiền và vật liệu, cập nhật CO2 tồn đọng với hệ số phân rã 0.85, rác, dân số dịch dần về mức mục tiêu, mỗi công trình mất một ít độ bền (về 0% là hỏng, phải phá dỡ xây mới), chính sách đếm ngược độ trễ, sự kiện ngẫu nhiên tung theo seed cố định, ghi lịch sử cho dashboard và cuối cùng kiểm tra thắng thua. Code bên phải là bản rút gọn để dễ đọc.</aside>
+</section>

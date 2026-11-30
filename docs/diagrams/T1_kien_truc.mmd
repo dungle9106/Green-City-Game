@@ -1,0 +1,11 @@
+flowchart TB
+    subgraph Client["Client – Python + Pygame (pygame-ce)"]
+      M[main.py<br/>asyncio loop] --> APP[game/app.py<br/>Scenes & HUD]
+      APP --> R[game/render.py<br/>isometric]
+      APP --> C[game/city.py<br/>mô phỏng]
+      C --> P[policies.py] & E[events.py]
+      APP --> S[storage.py]
+    end
+    Client -- pygbag --> WEB[WebAssembly<br/>trình duyệt]
+    S -- REST JSON --> API[FastAPI<br/>server/app.py]
+    API --> DB[(SQLite / PostgreSQL)]

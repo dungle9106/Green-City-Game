@@ -1,0 +1,754 @@
+{
+ "version": "v1-tuned",
+ "turn_seconds": 7.0,
+ "start_leaf": 10,
+ "start_mat": {"1": 30, "2": 80, "3": 160},
+ "wear": {"per_turn": {"res": 2.0, "com": 2.0, "ind": 2.0, "srv": 1.5}, "worn_below": 40, "worn_mult": 0.6},
+ "economy": {
+  "eco_income_div": 1000,
+  "eco_income_min": -0.3,
+  "eco_income_max": 0.25,
+  "energy_floor": 0.5,
+  "bankrupt_at": -1500,
+  "demolish_refund": 0.5,
+  "mat_base": 2,
+  "leaf_per_eco": 0.04,
+  "com_need_pop": 50,
+  "bubble_chance": 0.15,
+  "bubble_ttl": 5,
+  "bubble_value_turns": 1.5,
+  "combo_step": 0.1,
+  "combo_max": 6,
+  "combo_window": 2.0
+ },
+ "environment": {
+  "co2_decay": 0.85,
+  "aqi_per_co2": 0.8,
+  "aqi_eco_threshold": 100,
+  "aqi_eco_div": 2.0,
+  "landfill": 8,
+  "waste_eco_div": 5,
+  "waste_eco_cap": 150,
+  "abandon_local_eco": -20,
+  "fossil_co2_per_energy": 0.6
+ },
+ "population": {
+  "move_rate": 0.3,
+  "happy_eco_div": 400,
+  "happy_aqi_div": 400,
+  "happy_waste_div": 600
+ },
+ "buildings": {
+  "house": {
+   "name": "Nhà riêng",
+   "cat": "res",
+   "cost": 450,
+   "income": 45,
+   "pop": 30,
+   "energy": -2,
+   "co2": 0.6,
+   "eco": -2,
+   "waste": 1.5,
+   "mat": 4,
+   "upkeep": 0,
+   "levels": [
+    {
+     "name": "Chung cư",
+     "cost": 700,
+     "leaf": 12,
+     "mat": 8,
+     "mult": 1.9
+    },
+    {
+     "name": "Chung cư cao tầng",
+     "cost": 1600,
+     "leaf": 35,
+     "mat": 20,
+     "mult": 3.2
+    }
+   ]
+  },
+  "office": {
+   "name": "Khu văn phòng",
+   "cat": "com",
+   "jobs": 35,
+   "cost": 1200,
+   "income": 130,
+   "pop": 0,
+   "energy": -5,
+   "co2": 2,
+   "eco": -4,
+   "waste": 2,
+   "mat": 12,
+   "upkeep": 0,
+   "levels": [
+    {"name": "Văn phòng hạng A", "cost": 500, "leaf": 0, "mat": 10, "mult": 1.35},
+    {"name": "Cao ốc văn phòng", "cost": 1100, "leaf": 0, "mat": 25, "mult": 1.8}
+   ]
+  },
+  "mall": {
+   "name": "TT thương mại",
+   "cat": "com",
+   "jobs": 110,
+   "noise": {"v": 2, "radius": 1},
+   "cost": 3200,
+   "income": 420,
+   "pop": 0,
+   "energy": -12,
+   "co2": 5,
+   "eco": -8,
+   "waste": 5,
+   "mat": 30,
+   "upkeep": 0,
+   "levels": [
+    {"name": "Khu mua sắm lớn", "cost": 1200, "leaf": 0, "mat": 25, "mult": 1.3},
+    {"name": "Phức hợp thương mại", "cost": 2600, "leaf": 0, "mat": 50, "mult": 1.7}
+   ]
+  },
+  "walkway": {
+   "name": "Đường đi dạo",
+   "cat": "eco",
+   "noise": {"v": -1, "radius": 1},
+   "cost": 200,
+   "income": 0,
+   "pop": 0,
+   "energy": 0,
+   "co2": -1,
+   "eco": 4,
+   "waste": 0,
+   "mat": 0,
+   "upkeep": 2,
+   "aura": {
+    "rent": 0.1,
+    "eco": 3,
+    "radius": 1
+   }
+  },
+  "park": {
+   "name": "Công viên",
+   "cat": "eco",
+   "jobs": 2,
+   "noise": {"v": -1.5, "radius": 1},
+   "cost": 600,
+   "income": 0,
+   "pop": 0,
+   "energy": 0,
+   "co2": -4,
+   "eco": 12,
+   "waste": 0,
+   "mat": 2,
+   "upkeep": 5,
+   "aura": {
+    "rent": 0.2,
+    "eco": 6,
+    "radius": 1
+   }
+  },
+  "forest": {
+   "name": "Khu bảo tồn rừng",
+   "cat": "eco",
+   "jobs": 2,
+   "noise": {"v": -3, "radius": 2},
+   "water_treat": 1.5,
+   "cost": 1400,
+   "income": 0,
+   "pop": 0,
+   "energy": 0,
+   "co2": -14,
+   "eco": 34,
+   "waste": 0,
+   "mat": 0,
+   "upkeep": 4,
+   "aura": {
+    "rent": 0.1,
+    "eco": 10,
+    "radius": 2
+   }
+  },
+  "windmill": {
+   "name": "Cối xay gió",
+   "cat": "pow",
+   "jobs": 2,
+   "cost": 600,
+   "income": 0,
+   "pop": 0,
+   "energy": 7,
+   "co2": 0,
+   "eco": 0,
+   "waste": 0,
+   "mat": 4,
+   "upkeep": 3,
+   "renewable": true
+  },
+  "windplant": {
+   "name": "Nhà máy điện gió",
+   "cat": "pow",
+   "jobs": 6,
+   "noise": {"v": 1, "radius": 1},
+   "cost": 2250,
+   "income": 0,
+   "pop": 0,
+   "energy": 24,
+   "co2": 0,
+   "eco": 1,
+   "waste": 0,
+   "mat": 12,
+   "upkeep": 8,
+   "renewable": true
+  },
+  "solar": {
+   "name": "Nhà máy điện mặt trời",
+   "cat": "pow",
+   "jobs": 8,
+   "cost": 5000,
+   "income": 0,
+   "pop": 0,
+   "energy": 52,
+   "co2": 0,
+   "eco": 5,
+   "waste": 0,
+   "mat": 15,
+   "upkeep": 10,
+   "renewable": true
+  },
+  "coal": {
+   "name": "Nhiệt điện than",
+   "cat": "pow",
+   "jobs": 25,
+   "noise": {"v": 2.5, "radius": 1},
+   "water_pol": 2.5,
+   "cost": 2500,
+   "income": 0,
+   "pop": 0,
+   "energy": 40,
+   "co2": 16,
+   "eco": -22,
+   "waste": 4,
+   "mat": 15,
+   "upkeep": 10,
+   "fossil": true,
+   "aura": {
+    "rent": 0,
+    "eco": -12,
+    "radius": 2
+   }
+  },
+  "factory": {
+   "name": "Nhà máy hóa chất",
+   "cat": "ind",
+   "jobs": 70,
+   "noise": {"v": 3, "radius": 1},
+   "water_pol": 6,
+   "cost": 2000,
+   "income": 360,
+   "pop": 0,
+   "energy": -10,
+   "co2": 14,
+   "eco": -26,
+   "waste": 9,
+   "mat": 20,
+   "upkeep": 0,
+   "aura": {
+    "rent": 0,
+    "eco": -16,
+    "radius": 2
+   }
+  },
+  "recycle": {
+   "name": "Trạm xử lý rác",
+   "cat": "srv",
+   "jobs": 12,
+   "noise": {"v": 2, "radius": 1},
+   "cost": 1500,
+   "income": 0,
+   "pop": 0,
+   "energy": -4,
+   "co2": 0,
+   "eco": 5,
+   "waste": -32,
+   "mat": 8,
+   "mat_prod": 4,
+   "upkeep": 15
+  },
+  "shop": {
+   "name": "Cửa hàng",
+   "cat": "com",
+   "jobs": 8,
+   "cost": 420,
+   "income": 42,
+   "pop": 0,
+   "energy": -2,
+   "co2": 0.8,
+   "eco": -1,
+   "waste": 1,
+   "mat": 3,
+   "upkeep": 0,
+   "need": 0.4,
+   "levels": [
+    {"name": "Cửa hàng tiện lợi", "cost": 300, "leaf": 0, "mat": 6, "mult": 1.4},
+    {"name": "Siêu thị mini", "cost": 700, "leaf": 0, "mat": 12, "mult": 1.9}
+   ]
+  },
+  "workshop": {
+   "name": "Xưởng vật liệu",
+   "cat": "srv",
+   "jobs": 10,
+   "noise": {"v": 2, "radius": 1},
+   "water_pol": 0.5,
+   "cost": 500,
+   "income": 0,
+   "pop": 0,
+   "energy": -3,
+   "co2": 1,
+   "eco": -3,
+   "waste": 1,
+   "mat": 0,
+   "mat_prod": 8,
+   "upkeep": 0
+  },
+  "school": {
+   "name": "Trường học",
+   "cat": "res",
+   "jobs": 15,
+   "cost": 1100,
+   "income": 0,
+   "pop": 0,
+   "energy": -3,
+   "co2": 0.3,
+   "eco": 3,
+   "waste": 0.5,
+   "mat": 10,
+   "upkeep": 12,
+   "happy": 0.05,
+   "aura": {
+    "rent": 0.15,
+    "eco": 2,
+    "radius": 1
+   }
+  },
+  "ev_station": {
+   "name": "Trạm sạc xe điện",
+   "cat": "com",
+   "jobs": 4,
+   "cost": 750,
+   "income": 28,
+   "pop": 0,
+   "energy": -3,
+   "co2": 0,
+   "eco": 2,
+   "waste": 0,
+   "mat": 6,
+   "upkeep": 0,
+   "need": 0.3,
+   "green": true,
+   "traffic_cut": 0.07
+  },
+  "battery": {
+   "name": "Trạm pin lưu trữ",
+   "cat": "pow",
+   "jobs": 2,
+   "cost": 1800,
+   "income": 0,
+   "pop": 0,
+   "energy": 0,
+   "co2": 0,
+   "eco": 0,
+   "waste": 0,
+   "mat": 10,
+   "upkeep": 6,
+   "green": true,
+   "renew_boost": 0.15
+  },
+  "water_tower": {
+   "name": "Tháp nước",
+   "cat": "inf",
+   "jobs": 1,
+   "cost": 450,
+   "income": 0,
+   "pop": 0,
+   "energy": -1,
+   "co2": 0,
+   "eco": 0,
+   "waste": 0,
+   "mat": 4,
+   "upkeep": 1,
+   "water": 10
+  },
+  "water_plant": {
+   "name": "Nhà máy nước",
+   "cat": "inf",
+   "jobs": 8,
+   "water_treat": 8,
+   "cost": 1600,
+   "income": 0,
+   "pop": 0,
+   "energy": -4,
+   "co2": 0,
+   "eco": 1,
+   "waste": 0,
+   "mat": 12,
+   "upkeep": 5,
+   "water": 35
+  },
+  "bus_stop": {
+   "name": "Trạm xe buýt",
+   "cat": "inf",
+   "jobs": 2,
+   "cost": 500,
+   "income": 0,
+   "pop": 0,
+   "energy": 0,
+   "co2": 0,
+   "eco": 1,
+   "waste": 0,
+   "mat": 3,
+   "upkeep": 3,
+   "green": true,
+   "transit": 220
+  },
+  "metro": {
+   "name": "Ga tàu điện ngầm",
+   "cat": "inf",
+   "jobs": 10,
+   "cost": 3800,
+   "income": 0,
+   "pop": 0,
+   "energy": -6,
+   "co2": 0,
+   "eco": 3,
+   "waste": 0,
+   "mat": 30,
+   "upkeep": 12,
+   "green": true,
+   "transit": 900
+  },
+  "fire_station": {
+   "name": "Trạm cứu hỏa",
+   "cat": "pub",
+   "jobs": 10,
+   "noise": {"v": 1, "radius": 1},
+   "cost": 700,
+   "income": 0,
+   "pop": 0,
+   "energy": -1,
+   "co2": 0.2,
+   "eco": 0,
+   "waste": 0.2,
+   "mat": 6,
+   "upkeep": 8
+  },
+  "police": {
+   "name": "Đồn công an",
+   "cat": "pub",
+   "jobs": 12,
+   "cost": 850,
+   "income": 0,
+   "pop": 0,
+   "energy": -2,
+   "co2": 0.3,
+   "eco": 0,
+   "waste": 0.3,
+   "mat": 8,
+   "upkeep": 10
+  },
+  "hospital": {
+   "name": "Bệnh viện",
+   "cat": "pub",
+   "jobs": 45,
+   "cost": 2400,
+   "income": 0,
+   "pop": 0,
+   "energy": -6,
+   "co2": 0.5,
+   "eco": 2,
+   "waste": 1.5,
+   "mat": 20,
+   "upkeep": 24
+  },
+  "townhouse": {"name": "Nhà phố", "cat": "res", "jobs": 0, "cost": 650, "income": 55, "pop": 40, "energy": -3, "co2": 0.8, "eco": -3, "waste": 2, "mat": 6, "upkeep": 0},
+  "eco_village": {"name": "Khu nhà sinh thái", "cat": "res", "cost": 3200, "income": 110, "pop": 90, "energy": -2, "co2": 0.4, "eco": 8, "waste": 1, "mat": 24, "upkeep": 4, "green": true},
+  "library": {"name": "Thư viện", "cat": "res", "jobs": 6, "cost": 700, "income": 0, "pop": 0, "energy": -2, "co2": 0.2, "eco": 1, "waste": 0.3, "mat": 6, "upkeep": 6, "happy": 0.03, "aura": {"rent": 0.1, "eco": 1, "radius": 1}},
+  "farmers_market": {"name": "Chợ nông sản", "cat": "com", "jobs": 14, "cost": 900, "income": 75, "pop": 0, "energy": -1, "co2": 0.3, "eco": 2, "waste": 1.5, "mat": 6, "upkeep": 0, "need": 0.5, "green": true},
+  "hotel": {"name": "Khách sạn", "cat": "com", "jobs": 30, "noise": {"v": 1, "radius": 1}, "cost": 2200, "income": 230, "pop": 0, "energy": -6, "co2": 1.5, "eco": -3, "waste": 3, "mat": 18, "upkeep": 0, "need": 0.8},
+  "community_garden": {"name": "Vườn cộng đồng", "cat": "eco", "jobs": 1, "noise": {"v": -0.5, "radius": 1}, "cost": 280, "income": 0, "pop": 0, "energy": 0, "co2": -1.5, "eco": 6, "waste": -1, "mat": 1, "upkeep": 2, "aura": {"rent": 0.05, "eco": 2, "radius": 1}},
+  "fountain": {"name": "Đài phun nước", "cat": "eco", "jobs": 1, "cost": 900, "income": 0, "pop": 0, "energy": -1, "co2": -0.5, "eco": 3, "waste": 0, "mat": 4, "upkeep": 6, "happy": 0.01, "aura": {"rent": 0.15, "eco": 2, "radius": 1}},
+  "pond": {"name": "Hồ điều hòa", "cat": "eco", "jobs": 2, "noise": {"v": -2, "radius": 2}, "water_treat": 2, "cost": 1800, "income": 0, "pop": 0, "energy": 0, "co2": -6, "eco": 18, "waste": 0, "mat": 2, "upkeep": 5, "water": 6, "aura": {"rent": 0.15, "eco": 4, "radius": 1}},
+  "hydro": {"name": "Thủy điện nhỏ", "cat": "pow", "jobs": 8, "cost": 3000, "income": 0, "pop": 0, "energy": 30, "co2": 0, "eco": 0, "waste": 0, "mat": 20, "upkeep": 9, "renewable": true},
+  "biomass": {"name": "Điện sinh khối", "cat": "pow", "jobs": 12, "noise": {"v": 1, "radius": 1}, "cost": 2600, "income": 0, "pop": 0, "energy": 18, "co2": 2.5, "eco": -2, "waste": -14, "mat": 16, "upkeep": 8, "renewable": true},
+  "textile": {"name": "Xưởng dệt may", "cat": "ind", "jobs": 60, "noise": {"v": 2, "radius": 1}, "water_pol": 2, "cost": 1100, "income": 170, "pop": 0, "energy": -5, "co2": 5, "eco": -10, "waste": 4, "mat": 12, "upkeep": 0, "aura": {"rent": 0, "eco": -8, "radius": 1}},
+  "tech_park": {"name": "Khu công nghệ cao", "cat": "ind", "jobs": 90, "noise": {"v": 1, "radius": 1}, "cost": 5200, "income": 320, "pop": 0, "energy": -14, "co2": 1.5, "eco": -2, "waste": 2, "mat": 30, "upkeep": 0},
+  "compost": {"name": "Trạm ủ phân hữu cơ", "cat": "srv", "jobs": 4, "cost": 400, "income": 0, "pop": 0, "energy": -1, "co2": 0.3, "eco": 3, "waste": -10, "mat": 3, "mat_prod": 1, "upkeep": 4},
+  "incinerator": {"name": "Lò đốt rác phát điện", "cat": "srv", "jobs": 15, "noise": {"v": 2, "radius": 1}, "cost": 2400, "income": 0, "pop": 0, "energy": 8, "co2": 7, "eco": -8, "waste": -40, "mat": 18, "upkeep": 12, "fossil": true, "aura": {"rent": 0, "eco": -6, "radius": 1}},
+  "rain_tank": {"name": "Bể chứa nước mưa", "cat": "inf", "jobs": 0, "cost": 300, "income": 0, "pop": 0, "energy": 0, "co2": 0, "eco": 1, "waste": 0, "mat": 2, "upkeep": 1, "water": 4, "green": true},
+  "bike_station": {"name": "Trạm xe đạp công cộng", "cat": "inf", "jobs": 2, "cost": 250, "income": 0, "pop": 0, "energy": 0, "co2": 0, "eco": 1, "waste": 0, "mat": 2, "upkeep": 2, "green": true, "transit": 90},
+  "clinic": {"name": "Trạm y tế", "cat": "pub", "jobs": 12, "cost": 900, "income": 0, "pop": 0, "energy": -2, "co2": 0.2, "eco": 0, "waste": 0.4, "mat": 8, "upkeep": 9}
+ },
+ "expansion": {"margin": 3, "cost": {"1": 600, "2": 1400, "3": 2400}, "step": 0.35},
+ "water": {"base": 24, "base_phase": {"1": 24, "2": 40, "3": 56}, "use": {"res": 1.2, "com": 0.8, "ind": 4.0, "srv": 0.5, "pub": 0.6},
+  "happy": 0.3, "res_income_min": 0.8, "drought": 0.75},
+ "traffic": {"per_road": 15, "pop": 1.0, "com": 40, "ind": 60, "free": 0.85, "span": 0.7,
+  "co2": 0.5, "happy": 0.12, "com_income": 0.2, "ebus_cap": 0.15},
+ "taxes": {"default": 10, "min": 0, "max": 20, "income_per_pt": 0.035,
+  "happy_per_pt": {"res": 0.01, "com": 0.004, "ind": 0.003}},
+ "jobs": {"worker_share": 0.5, "informal": 0.4, "tolerance": 0.15, "min_pop": 150, "happy": 0.3, "short_income": 0.3,
+  "commute": {"1": 20, "2": 60, "3": 120}},
+ "services": {
+  "fire": {"kind": "fire_station", "radius": 3, "min_pop": 100, "chance": 0.004, "covered_mult": 0.3,
+   "damage": 30, "covered_damage": 0.35, "drought": 2.0},
+  "police": {"kind": "police", "radius": 3, "min_pop": 260, "happy": 0.045, "com_income": 0.1},
+  "health": {"kind": "hospital", "alt": {"clinic": 2}, "radius": 5, "min_pop": 340, "happy": 0.07}
+ },
+ "noise": {"rent_per": 0.04, "rent_max": 0.4, "happy_per": 0.008, "happy_max": 0.06, "jam": 2.0},
+ "water_pollution": {"happy": 0.06, "full_at": 12},
+ "trade": {"min_level": 3, "power": 3.0, "water": 1.5, "lot": 10, "mat_sell": 5, "mat_buy": 12},
+ "building_caps": {"happy": 0.15, "traffic_cut": 0.35, "renew_boost": 0.45},
+ "eco_upgrade": {
+  "cats": ["res", "com", "ind"],
+  "tiers": [
+   {"cost_mult": 0.25, "leaf": 5, "co2": 0.75, "waste": 0.85, "energy": 0.9, "eco": 3},
+   {"cost_mult": 0.5, "leaf": 12, "co2": 0.5, "waste": 0.7, "energy": 0.8, "eco": 7}
+  ]
+ },
+ "blueprints": [
+  {"pop": 0, "kinds": ["house", "walkway", "windmill", "shop", "workshop", "water_tower", "community_garden", "rain_tank"]},
+  {"pop": 20, "kinds": ["park", "office", "bus_stop", "fire_station", "townhouse", "compost", "bike_station"]},
+  {"pop": 80, "kinds": ["forest", "recycle", "windplant", "school", "ev_station", "water_plant", "police", "library", "farmers_market", "fountain", "clinic", "textile"]},
+  {"pop": 180, "kinds": ["solar", "coal", "factory", "battery", "hospital", "pond", "hydro", "biomass", "hotel", "incinerator"]},
+  {"pop": 320, "kinds": ["mall", "metro", "eco_village", "tech_park"]}
+ ],
+ "blueprint_phase": {"1": 1.0, "2": 0.5, "3": 0.3},
+ "policies": {
+  "carbon_tax": {
+   "name": "Thuế carbon",
+   "cost": 0,
+   "mat": 8,
+   "mat_prod": 4,
+   "upkeep": 0,
+   "delay": 3,
+   "ind_co2": 0.6,
+   "ind_income": 0.8,
+   "tax_per_co2": 2.0
+  },
+  "ebus": {
+   "name": "Xe buýt điện",
+   "cost": 1500,
+   "mat": 8,
+   "mat_prod": 4,
+   "upkeep": 50,
+   "delay": 2,
+   "city_co2": 0.65,
+   "happy": 0.05
+  },
+  "reforest": {
+   "name": "Trồng rừng",
+   "cost": 1000,
+   "mat": 8,
+   "mat_prod": 4,
+   "upkeep": 0,
+   "delay": 4,
+   "eco": 14,
+   "absorb": 5
+  },
+  "pause_factory": {
+   "name": "Tạm dừng nhà máy",
+   "cost": 0,
+   "mat": 8,
+   "mat_prod": 4,
+   "upkeep": 0,
+   "delay": 0
+  },
+  "plastic_ban": {
+   "name": "Hạn chế đồ nhựa",
+   "cost": 600,
+   "upkeep": 10,
+   "delay": 2,
+   "waste": 0.75,
+   "com_income": 0.95
+  },
+  "peak_saving": {
+   "name": "Tiết kiệm điện giờ cao điểm",
+   "cost": 0,
+   "upkeep": 0,
+   "delay": 1,
+   "demand": 0.88,
+   "happy": -0.03
+  },
+  "rooftop_solar": {
+   "name": "Trợ giá điện mặt trời áp mái",
+   "cost": 1500,
+   "upkeep": 25,
+   "delay": 3,
+   "per_home": 1.8
+  },
+  "bike_lane": {
+   "name": "Làn xe đạp",
+   "cost": 800,
+   "upkeep": 15,
+   "delay": 2,
+   "trips": 0.88,
+   "happy": 0.02
+  }
+ },
+ "events": {
+  "smog": {
+   "chance_high": 0.35,
+   "chance_low": 0.02,
+   "aqi_high": 150,
+   "turns": 5,
+   "eco": -60,
+   "happy": -0.15
+  },
+  "greentech": {
+   "chance": 0.05,
+   "turns": 10,
+   "discount": 0.3
+  },
+  "leak": {
+   "chance_per_factory": 0.04,
+   "co2": 80,
+   "waste": 60,
+   "fix_cost": 1200,
+   "ignore_eco": -40,
+   "ignore_turns": 6
+  },
+  "heatwave": {
+   "chance": 0.04,
+   "turns": 4,
+   "demand": 1.25
+  },
+  "festival": {
+   "chance": 0.04,
+   "turns": 3,
+   "com_income": 1.3
+  },
+  "flood": {"lands": ["ven_bien", "ngap_man", "thung_lung"], "min_level": 5, "chance": 0.02,
+   "fix_cost": [500, 900, 1400], "hits": 3, "damage": 35, "waste": 20},
+  "drought": {"lands": ["kho_han", "cao_nguyen"], "min_level": 5, "chance": 0.025, "turns": 3,
+   "absorb": 0.7, "eco": -10, "demand": 1.08},
+  "storm": {"lands": ["ven_bien", "dong_bang", "thung_lung"], "min_level": 5, "chance": 0.018, "turns": 2,
+   "wind": 0.5, "battery_wind": 0.8, "happy": -0.04}
+ },
+ "requests": {"first": 4, "gap": [5, 9], "max": 2, "turns": 7, "money": [150, 350, 600], "leaf": 4},
+ "tech": {
+  "min_level": 3,
+  "battery2": {"leaf": 20, "turns": 3, "value": 0.1},
+  "smart_home": {"leaf": 28, "turns": 4, "req": "battery2", "value": 0.1},
+  "filter": {"leaf": 36, "turns": 4, "req": "smart_home", "value": 0.2},
+  "recycled": {"leaf": 15, "turns": 3, "value": 0.2},
+  "ev": {"leaf": 25, "turns": 4, "req": "recycled", "value": 0.15},
+  "ai_waste": {"leaf": 32, "turns": 4, "req": "ev", "value": 0.15},
+  "native_tree": {"leaf": 18, "turns": 3, "value": 0.15},
+  "dike": {"leaf": 24, "turns": 3, "req": "native_tree", "value": 0.5},
+  "green_roof": {"leaf": 34, "turns": 4, "req": "dike", "value": 1}
+ },
+ "lands": {
+  "dong_bang": {"name": "Đồng bằng", "desc": "Đất lành, không có tác động đặc biệt", "mods": {}},
+  "ven_bien": {"name": "Vùng ven biển", "desc": "Điện gió +20%, bãi rác tự nhiên giảm một nửa",
+   "mods": {"wind": 1.2, "landfill": 0.5}},
+  "cao_nguyen": {"name": "Cao nguyên", "desc": "Điện mặt trời +20%, cây hút CO₂ +20%, gió −15%, ít nước hơn",
+   "mods": {"hydro": 1.2, "solar": 1.2, "absorb": 1.2, "wind": 0.85, "water": 0.85}},
+  "ngap_man": {"name": "Rừng ngập mặn", "desc": "Cây hút CO₂ +40%, nhà và nhà máy đắt hơn 6%, nhiều nước",
+   "mods": {"hydro": 0.9, "absorb": 1.4, "build_cost": 1.06, "water": 1.3}},
+  "kho_han": {"name": "Vùng khô hạn", "desc": "Điện mặt trời +30%, cây hút CO₂ −25%, cầu điện +12%, khan nước",
+   "mods": {"hydro": 0.6, "solar": 1.3, "absorb": 0.75, "demand": 1.12, "water": 0.6}},
+  "thung_lung": {"name": "Thung lũng", "desc": "Tiền nhà +5%, thương mại +10%, CO₂ tan chậm, sông nhiều nước",
+   "mods": {"hydro": 1.25, "res_income": 1.05, "com_income": 1.1, "co2_decay": -0.05, "water": 1.2}}
+ },
+ "expectations": {"per_star": 0.003, "max": 0.2, "keys": ["pop", "money", "income"],
+  "_ghi_chu": "Màn chiến dịch: mỗi sao đã tiêu vào nâng cấp làm mục tiêu dân số/ngân sách/thu nhập cao thêm per_star (tối đa max)"},
+ "perks": {
+  "start_money": {"name": "Quỹ khởi nghiệp", "desc": "Ngân sách đầu màn +${}", "values": [150, 350, 600], "costs": [2, 3, 5]},
+  "start_leaf": {"name": "Vườn ươm", "desc": "Lá xanh đầu màn +{}", "values": [5, 12, 25], "costs": [2, 3, 5]},
+  "rent_bonus": {"name": "Khu phố đáng sống", "desc": "Tiền thuê nhà +{}%", "percent": true, "values": [0.025, 0.05, 0.075], "costs": [2, 3, 5]},
+  "upgrade_discount": {"name": "Kiến trúc mô-đun", "desc": "Nâng cấp công trình rẻ hơn {}%", "percent": true, "values": [0.04, 0.08, 0.12], "costs": [2, 3, 5]},
+  "wind_eff": {"name": "Cánh quạt nhẹ", "desc": "Điện gió +{}%", "percent": true, "values": [0.04, 0.08, 0.12], "costs": [2, 3, 5]},
+  "solar_eff": {"name": "Tấm pin thế hệ mới", "desc": "Điện mặt trời +{}%", "percent": true, "values": [0.04, 0.08, 0.12], "costs": [2, 3, 5]},
+  "demand_cut": {"name": "Nhà tiết kiệm điện", "desc": "Nhu cầu điện −{}%", "percent": true, "values": [0.02, 0.04, 0.06], "costs": [2, 3, 5]},
+  "green_discount": {"name": "Quỹ công trình xanh", "desc": "Công trình xanh rẻ hơn {}%", "percent": true, "values": [0.025, 0.05, 0.075], "costs": [2, 3, 5]},
+  "absorb_eff": {"name": "Giống cây bản địa", "desc": "Cây xanh hút CO₂ +{}%", "percent": true, "values": [0.05, 0.1, 0.15], "costs": [2, 3, 5]},
+  "ind_filter": {"name": "Bộ lọc khí thải", "desc": "CO₂ nhà máy −{}%", "percent": true, "values": [0.04, 0.08, 0.12], "costs": [2, 3, 5]},
+  "waste_proc": {"name": "Phân loại tại nguồn", "desc": "Xử lý thêm {} rác mỗi lượt", "values": [1, 2, 3.5], "costs": [2, 3, 5]},
+  "bubble_value": {"name": "Tay nhanh mắt tinh", "desc": "Bong bóng thưởng +{}%", "percent": true, "values": [0.08, 0.15, 0.25], "costs": [2, 3, 5]},
+  "land_discount": {"name": "Quy hoạch đất đai", "desc": "Mua lô đất rẻ hơn {}%", "percent": true, "values": [0.05, 0.1, 0.15], "costs": [2, 3, 5]},
+  "water_save": {"name": "Tiết kiệm nước", "desc": "Nhu cầu nước −{}%", "percent": true, "values": [0.04, 0.08, 0.12], "costs": [2, 3, 5]},
+  "smart_traffic": {"name": "Đèn giao thông thông minh", "desc": "Sức chứa đường +{}%", "percent": true, "values": [0.04, 0.08, 0.12], "costs": [2, 3, 5]},
+  "research_discount": {"name": "Viện nghiên cứu", "desc": "Nghiên cứu tốn ít lá hơn {}%", "percent": true, "values": [0.08, 0.15, 0.22], "costs": [2, 3, 5]}
+ },
+ "level_tuning": {
+  "p1": {
+   "pop": [
+    80,
+    340
+   ],
+   "turns": [
+    40,
+    50
+   ],
+   "money": [
+    4200,
+    5000
+   ],
+   "income": [60, 380],
+   "eco_star": [
+    20,
+    80
+   ]
+  },
+  "p2": {
+   "pop": [
+    400,
+    950
+   ],
+   "turns": [
+    55,
+    68
+   ],
+   "money": [
+    6000,
+    8000
+   ],
+   "aqi": [
+    130,
+    95
+   ],
+   "cash": [
+    8500,
+    21000
+   ],
+   "income": [500, 1150],
+   "eco_star": [
+    80,
+    160
+   ]
+  },
+  "p3": {
+   "pop": [
+    950,
+    1850
+   ],
+   "turns": [
+    68,
+    85
+   ],
+   "money": [
+    9000,
+    12000
+   ],
+   "aqi": [
+    95,
+    70
+   ],
+   "cash": [
+    17000,
+    44000
+   ],
+   "income": [900, 1300],
+   "eco_min": [
+    60,
+    220
+   ]
+  },
+  "star_turns_ratio": 0.7,
+  "region_stars": 5
+ }
+}

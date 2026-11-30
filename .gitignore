@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+save_data.json
+server/greencity.db
+build/
+screenshots/
+replays/

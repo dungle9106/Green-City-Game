@@ -1,0 +1,24 @@
+<section id="web" data-transition="fade" style="background:#F4F7F0;color:#16302B;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-size:64px;font-weight:700;line-height:1.1">Chạy trên web với pygbag</h2>
+<div style="display:flex;gap:48px">
+<div style="width:820px;display:flex;flex-direction:column;gap:6px;background:#16302B;padding:36px;border-radius:20px;font-family:'JetBrains Mono', 'Courier New', monospace">
+<p style="font-size:24px;color:#9FD38A"># 1. thử trên máy</p>
+<p style="font-size:26px;color:#F4F7F0">pip install pygbag</p>
+<p style="font-size:26px;color:#F4F7F0">pygbag .&#160;&#160;→ http://localhost:8000</p>
+<p style="font-size:24px;color:#9FD38A"># 2. đóng gói</p>
+<p style="font-size:26px;color:#F4F7F0">pygbag --build .&#160;&#160;→ build/web</p>
+<p style="font-size:24px;color:#9FD38A"># 3. tự động deploy</p>
+<p style="font-size:26px;color:#F4F7F0">git push → GitHub Actions</p>
+<p style="font-size:26px;color:#F4F7F0">&#160;&#160;deploy-web.yml → GitHub Pages</p>
+<p style="font-size:24px;color:#E8B866"># Windows: $env:PYTHONUTF8='1'</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<h3 style="font-size:34px;font-weight:700">Cùng một mã nguồn</h3>
+<p style="font-size:28px;color:#4A5A52;line-height:1.45">Kiểm tra <span style="font-family:'JetBrains Mono', 'Courier New', monospace;color:#2F7A3B">sys.platform == "emscripten"</span> để biết đang chạy trên trình duyệt:</p>
+<p style="font-size:28px;line-height:1.45">• Tiến độ lưu vào <b>localStorage</b> thay cho save_data.json</p>
+<p style="font-size:28px;line-height:1.45">• Gửi kết quả bằng <b>window.fetch</b> thay cho urllib</p>
+<p style="font-size:28px;line-height:1.45">• Vòng lặp <b>async</b> nhường quyền cho trình duyệt mỗi khung hình</p>
+</div>
+</div>
+<aside>pygbag biên dịch game Python và Pygame thành WebAssembly để chạy trong trình duyệt. Thử trên máy bằng lệnh pygbag chấm, đóng gói bằng pygbag build. Khi push lên nhánh main, workflow GitHub Actions tự build và đưa lên GitHub Pages. Trên Windows cần đặt PYTHONUTF8 bằng 1 vì mã nguồn có tiếng Việt. Game dùng chung một mã nguồn cho máy tính và web; chỗ nào khác nhau thì kiểm tra sys.platform: trên web lưu vào localStorage và gửi API bằng window.fetch.</aside>
+</section>

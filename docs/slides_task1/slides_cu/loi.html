@@ -1,0 +1,22 @@
+<section id="loi" data-transition="fade" style="background:#F4F7F0;color:#16302B;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-size:64px;font-weight:700;line-height:1.1">Lõi mô phỏng tách khỏi Pygame</h2>
+<p style="font-size:32px;color:#4A5A52;line-height:1.45"><span style="font-family:'JetBrains Mono', 'Courier New', monospace;color:#2F7A3B">game/city.py</span> không import Pygame. Cùng một hàm <b style="color:#16302B">City.step()</b> được dùng ở ba nơi:</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px">
+<div style="display:flex;flex-direction:column;gap:16px;background:#FBFCF8;padding:40px;border:2px solid #D5E3CF;border-radius:20px">
+<x-icon name="Play" style="color:#2F7A3B;width:56px;height:56px"></x-icon>
+<h3 style="font-size:36px;font-weight:700">Trong game</h3>
+<p style="font-size:28px;color:#4A5A52;line-height:1.45">PlayScene gọi mỗi 5 giây, vẽ kết quả lên lưới và HUD.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;background:#FBFCF8;padding:40px;border:2px solid #D5E3CF;border-radius:20px">
+<x-icon name="Code" style="color:#2F7A3B;width:56px;height:56px"></x-icon>
+<h3 style="font-size:36px;font-weight:700">Demo terminal</h3>
+<p style="font-size:28px;color:#4A5A52;line-height:1.45">simulate.py --demo 5 gọi liên tiếp 5 lần, in trạng thái từng lượt.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;background:#FBFCF8;padding:40px;border:2px solid #D5E3CF;border-radius:20px">
+<x-icon name="Chart" style="color:#2F7A3B;width:56px;height:56px"></x-icon>
+<h3 style="font-size:36px;font-weight:700">Cân bằng (Task 4)</h3>
+<p style="font-size:28px;color:#4A5A52;line-height:1.45">4 bot chơi 8 ván × 48 màn: 1.536 ván cho mỗi bộ tham số, không cần đồ họa.</p>
+</div>
+</div>
+<aside>Một quyết định kiến trúc quan trọng: lõi mô phỏng city.py hoàn toàn không phụ thuộc Pygame. Nhờ vậy cùng một hàm City.step được dùng ở ba nơi: trong game, trong demo trên terminal, và trong script cân bằng của Task 4, nơi 4 bot chơi tổng cộng 1.536 ván cho mỗi bộ tham số mà không cần mở cửa sổ. Kết quả cân bằng vì thế đúng với luật game thật, không phải một bản mô phỏng riêng.</aside>
+</section>

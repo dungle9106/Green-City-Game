@@ -1,0 +1,25 @@
+<section id="luoi" data-transition="fade" style="background:#F4F7F0;color:#16302B;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-size:64px;font-weight:700;line-height:1.1">Lưới thành phố bằng Pygame</h2>
+<div style="display:flex;gap:48px">
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<p style="font-size:30px;line-height:1.4"><b style="color:#2F7A3B">Kích thước</b> 10×10 → 12×12 → 14×14 ô theo 3 giai đoạn.</p>
+<p style="font-size:30px;line-height:1.4"><b style="color:#2F7A3B">Đường</b> chạy qua mỗi ô thứ 3 (x % 3 == 2), chia đất thành các khối 2×2.</p>
+<p style="font-size:30px;line-height:1.4"><b style="color:#2F7A3B">Công trình nhiều ô:</b> 1×1 (nhà, cửa hàng), 1×2 (văn phòng), 2×1 (công viên), 2×2 (TT thương mại, nhà máy).</p>
+<p style="font-size:30px;line-height:1.4"><b style="color:#2F7A3B">can_place()</b> kiểm tra: trong bản đồ · không vướng đường · không chồng công trình · đã mở khóa · đủ tiền · đủ vật liệu.</p>
+</div>
+<div style="width:700px;display:flex;flex-direction:column;gap:8px;background:#16302B;padding:40px;border-radius:20px;font-family:'JetBrains Mono', 'Courier New', monospace">
+<p style="font-size:24px;color:#9FD38A">game/render.py – chiếu isometric</p>
+<p style="font-size:26px;color:#F4F7F0">HW, HH = 48, 24&#160;&#160;# nửa ô</p>
+<p style="font-size:26px;color:#F4F7F0">&#160;</p>
+<p style="font-size:26px;color:#BFD8D5"># ô (x, y) → điểm trên màn</p>
+<p style="font-size:26px;color:#F4F7F0">sx = (x - y) * HW</p>
+<p style="font-size:26px;color:#F4F7F0">sy = (x + y) * HH</p>
+<p style="font-size:26px;color:#F4F7F0">&#160;</p>
+<p style="font-size:26px;color:#BFD8D5"># chuột → ô (screen_to_tile)</p>
+<p style="font-size:26px;color:#F4F7F0">a = sx / HW;&#160;&#160;b = sy / HH</p>
+<p style="font-size:26px;color:#F4F7F0">x = (a + b) / 2</p>
+<p style="font-size:26px;color:#F4F7F0">y = (b - a) / 2</p>
+</div>
+</div>
+<aside>Lưới thành phố là bàn cờ vuông, nhưng vẽ theo góc nhìn isometric cho có chiều sâu. Bản đồ to dần qua 3 giai đoạn. Đường chạy qua mỗi ô thứ ba nên đất tự chia thành khối 2x2. Công trình có thể chiếm 1, 2 hoặc 4 ô. Trước khi xây, can_place kiểm tra sáu điều kiện, và báo lý do cụ thể nếu không xây được. Bên phải là công thức đổi tọa độ ô sang điểm trên màn hình, và công thức ngược để biết chuột đang trỏ ô nào.</aside>
+</section>

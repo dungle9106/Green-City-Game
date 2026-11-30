@@ -1,0 +1,7 @@
+flowchart LR
+    A[data/balance.json<br/>tham số] --> B[tools/simulate.py]
+    B --> C[48 màn × N seed × 4 bot<br/>giỏi / phổ thông / tham tiền / ngẫu nhiên]
+    C --> D[Tỷ lệ thắng + sao + số lượt]
+    D --> E{Đúng đường cong độ khó?}
+    E -- Không --> F[Chỉnh tham số] --> A
+    E -- Có --> G[docs/balance_report.md<br/>bảng trước / sau]

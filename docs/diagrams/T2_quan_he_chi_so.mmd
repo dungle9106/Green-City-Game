@@ -1,0 +1,19 @@
+flowchart LR
+    RES[Nhà ở] -->|+ dân| POP[Dân số]
+    RES -->|− điện| EN[Năng lượng]
+    COM[Thương mại] -->|++ tiền| B[Ngân sách]
+    IND[Nhà máy hóa chất] -->|+++ tiền| B
+    IND -->|++ CO₂, −− lá, + rác| CO2[CO₂ / AQI]
+    COAL[Nhiệt điện than] -->|+ điện| EN
+    COAL -->|++ CO₂| CO2
+    GREEN[Công viên / rừng / đường dạo] -->|hấp thụ CO₂| CO2
+    GREEN -->|+ lá, + tiền thuê lân cận| ECO[Điểm lá xanh]
+    REN[Gió / mặt trời] -->|+ điện sạch| EN
+    REC[Trạm xử lý rác] -->|− rác| W[Rác]
+    CO2 -->|AQI > 100 trừ lá| ECO
+    W -->|trừ lá, giảm vui| ECO
+    EN -->|thiếu điện: thu nhập ×0.5–1| B
+    ECO -->|lá > 0: tiền thuê +25%| B
+    ECO -->|tích lũy lá| UP[Nâng cấp chung cư]
+    POP -->|khách hàng| COM
+    ECO & CO2 & EN & W --> HAP[Mức vui] --> POP

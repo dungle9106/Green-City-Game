@@ -1,0 +1,22 @@
+<section id="ketthuc" data-transition="fade" style="background:#F4F7F0;color:#16302B;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-size:64px;font-weight:700;line-height:1.1">Kết thúc ván: thắng, thua và sao</h2>
+<div style="display:flex;gap:48px">
+<div style="width:760px;display:flex;flex-direction:column;gap:4px;background:#16302B;padding:36px;border-radius:20px;font-family:'JetBrains Mono', 'Courier New', monospace">
+<p style="font-size:24px;color:#9FD38A">game/city.py – check_end()</p>
+<p style="font-size:24px;color:#F4F7F0">done, total = self.goals_done()</p>
+<p style="font-size:24px;color:#F4F7F0">if done == total:</p>
+<p style="font-size:24px;color:#9FD38A">&#160;&#160;&#160;&#160;self.finished = "win"</p>
+<p style="font-size:24px;color:#F4F7F0">elif self.money &lt;= -1500:</p>
+<p style="font-size:24px;color:#E8B866">&#160;&#160;&#160;&#160;lose: "Thành phố phá sản!"</p>
+<p style="font-size:24px;color:#F4F7F0">elif self.turn &gt;= level["turns"]:</p>
+<p style="font-size:24px;color:#E8B866">&#160;&#160;&#160;&#160;lose: "Hết thời gian!"</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;gap:20px;align-items:center;background:#FBFCF8;padding:24px;border:2px solid #D5E3CF;border-radius:16px"><x-icon name="Star" style="color:#C77D1A;width:44px;height:44px"></x-icon><p style="font-size:28px"><b>★1</b> Hoàn thành mọi mục tiêu</p></div>
+<div style="display:flex;gap:20px;align-items:center;background:#FBFCF8;padding:24px;border:2px solid #D5E3CF;border-radius:16px"><x-icon name="Clock" style="color:#C77D1A;width:44px;height:44px"></x-icon><p style="font-size:28px"><b>★2</b> Xong trước 70% số lượt</p></div>
+<div style="display:flex;gap:20px;align-items:center;background:#FBFCF8;padding:24px;border:2px solid #D5E3CF;border-radius:16px"><x-icon name="Lightbulb" style="color:#C77D1A;width:44px;height:44px"></x-icon><p style="font-size:28px"><b>★3</b> Điểm lá đạt mức môi trường</p></div>
+</div>
+</div>
+<p style="font-size:28px;color:#4A5A52;line-height:1.45">Trên thanh trên cùng, ô <b>★ x/3</b> cho biết số sao dự kiến nếu hoàn thành ngay lúc này. Mỗi màn còn có 1 nhiệm vụ đặc trưng riêng (◆).</p>
+<aside>Cuối mỗi lượt, check_end quyết định ván còn chạy hay không. Đạt đủ mục tiêu thì thắng. Ngân sách tụt dưới âm 1500 thì phá sản. Hết số lượt cho phép thì thua vì hết thời gian. Khi thắng, người chơi được 1 sao, thêm 1 sao nếu xong trước 70% số lượt, thêm 1 sao nếu điểm lá đạt mức môi trường của màn. Ô sao trên HUD tính trước số sao này ngay trong lúc chơi để người chơi biết mình đang ở đâu.</aside>
+</section>

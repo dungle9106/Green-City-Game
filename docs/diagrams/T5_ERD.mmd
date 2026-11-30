@@ -1,0 +1,23 @@
+erDiagram
+    PLAYERS ||--o{ PROGRESS : "đạt"
+    PLAYERS ||--o{ ACHIEVEMENTS : "mở khóa"
+    PLAYERS ||--o{ RUNS : "chơi"
+    PLAYERS { int id PK
+              string name UK
+              float created_at }
+    PROGRESS { int player_id FK
+               int level "1..48"
+               int stars "0..3"
+               int best_turns
+               float best_seconds }
+    ACHIEVEMENTS { int player_id FK
+                   string ach_id "25 loại"
+                   float unlocked_at }
+    RUNS { int id PK
+           int player_id FK
+           int level
+           int stars
+           int turns
+           float seconds
+           int eco
+           int co2_cut }

@@ -1,0 +1,363 @@
+{
+ "version": "v0-initial",
+ "turn_seconds": 3.0,
+ "start_leaf": 10,
+ "economy": {
+  "eco_income_div": 1000,
+  "eco_income_min": -0.3,
+  "eco_income_max": 0.25,
+  "energy_floor": 0.5,
+  "bankrupt_at": -1500,
+  "demolish_refund": 0.5,
+  "leaf_per_eco": 0.04,
+  "com_need_pop": 50,
+  "bubble_chance": 0.15,
+  "bubble_ttl": 5,
+  "bubble_value_turns": 1.5
+ },
+ "environment": {
+  "co2_decay": 0.85,
+  "aqi_per_co2": 0.8,
+  "aqi_eco_threshold": 100,
+  "aqi_eco_div": 2.0,
+  "landfill": 8,
+  "waste_eco_div": 5,
+  "waste_eco_cap": 150,
+  "abandon_local_eco": -20,
+  "fossil_co2_per_energy": 0.6
+ },
+ "population": {
+  "move_rate": 0.25,
+  "happy_eco_div": 400,
+  "happy_aqi_div": 400,
+  "happy_waste_div": 600
+ },
+ "buildings": {
+  "house": {
+   "name": "Nhà riêng",
+   "cat": "res",
+   "cost": 500,
+   "income": 30,
+   "pop": 30,
+   "energy": -2,
+   "co2": 0.6,
+   "eco": -2,
+   "waste": 1.5,
+   "upkeep": 0,
+   "levels": [
+    {
+     "name": "Chung cư",
+     "cost": 900,
+     "leaf": 15,
+     "mult": 1.9
+    },
+    {
+     "name": "Chung cư cao tầng",
+     "cost": 2200,
+     "leaf": 45,
+     "mult": 3.2
+    }
+   ]
+  },
+  "office": {
+   "name": "Khu văn phòng",
+   "cat": "com",
+   "cost": 1200,
+   "income": 110,
+   "pop": 0,
+   "energy": -5,
+   "co2": 2,
+   "eco": -4,
+   "waste": 2,
+   "upkeep": 0
+  },
+  "mall": {
+   "name": "TT thương mại",
+   "cat": "com",
+   "cost": 3200,
+   "income": 320,
+   "pop": 0,
+   "energy": -12,
+   "co2": 5,
+   "eco": -8,
+   "waste": 5,
+   "upkeep": 0
+  },
+  "walkway": {
+   "name": "Đường đi dạo",
+   "cat": "eco",
+   "cost": 200,
+   "income": 0,
+   "pop": 0,
+   "energy": 0,
+   "co2": -1,
+   "eco": 4,
+   "waste": 0,
+   "upkeep": 2,
+   "aura": {
+    "rent": 0.1,
+    "eco": 3,
+    "radius": 1
+   }
+  },
+  "park": {
+   "name": "Công viên",
+   "cat": "eco",
+   "cost": 600,
+   "income": 0,
+   "pop": 0,
+   "energy": 0,
+   "co2": -3,
+   "eco": 9,
+   "waste": 0,
+   "upkeep": 5,
+   "aura": {
+    "rent": 0.2,
+    "eco": 6,
+    "radius": 1
+   }
+  },
+  "forest": {
+   "name": "Khu bảo tồn rừng",
+   "cat": "eco",
+   "cost": 1400,
+   "income": 0,
+   "pop": 0,
+   "energy": 0,
+   "co2": -9,
+   "eco": 22,
+   "waste": 0,
+   "upkeep": 4,
+   "aura": {
+    "rent": 0.1,
+    "eco": 10,
+    "radius": 2
+   }
+  },
+  "windmill": {
+   "name": "Cối xay gió",
+   "cat": "pow",
+   "cost": 600,
+   "income": 0,
+   "pop": 0,
+   "energy": 6,
+   "co2": 0,
+   "eco": 0,
+   "waste": 0,
+   "upkeep": 3,
+   "renewable": true
+  },
+  "windplant": {
+   "name": "Nhà máy điện gió",
+   "cat": "pow",
+   "cost": 2250,
+   "income": 0,
+   "pop": 0,
+   "energy": 18,
+   "co2": 0,
+   "eco": 1,
+   "waste": 0,
+   "upkeep": 8,
+   "renewable": true
+  },
+  "solar": {
+   "name": "Nhà máy điện mặt trời",
+   "cat": "pow",
+   "cost": 5000,
+   "income": 0,
+   "pop": 0,
+   "energy": 36,
+   "co2": 0,
+   "eco": 3,
+   "waste": 0,
+   "upkeep": 10,
+   "renewable": true
+  },
+  "coal": {
+   "name": "Nhiệt điện than",
+   "cat": "pow",
+   "cost": 2500,
+   "income": 0,
+   "pop": 0,
+   "energy": 40,
+   "co2": 16,
+   "eco": -22,
+   "waste": 4,
+   "upkeep": 10,
+   "fossil": true,
+   "aura": {
+    "rent": 0,
+    "eco": -12,
+    "radius": 2
+   }
+  },
+  "factory": {
+   "name": "Nhà máy hóa chất",
+   "cat": "ind",
+   "cost": 2000,
+   "income": 360,
+   "pop": 0,
+   "energy": -10,
+   "co2": 14,
+   "eco": -26,
+   "waste": 9,
+   "upkeep": 0,
+   "aura": {
+    "rent": 0,
+    "eco": -16,
+    "radius": 2
+   }
+  },
+  "recycle": {
+   "name": "Trạm xử lý rác",
+   "cat": "srv",
+   "cost": 1500,
+   "income": 0,
+   "pop": 0,
+   "energy": -4,
+   "co2": 0,
+   "eco": 5,
+   "waste": -25,
+   "upkeep": 15
+  }
+ },
+ "policies": {
+  "carbon_tax": {
+   "name": "Thuế carbon",
+   "cost": 0,
+   "upkeep": 0,
+   "delay": 3,
+   "ind_co2": 0.6,
+   "ind_income": 0.8,
+   "tax_per_co2": 2.0
+  },
+  "ebus": {
+   "name": "Xe buýt điện",
+   "cost": 1500,
+   "upkeep": 50,
+   "delay": 2,
+   "city_co2": 0.65,
+   "happy": 0.05
+  },
+  "reforest": {
+   "name": "Trồng rừng",
+   "cost": 1000,
+   "upkeep": 0,
+   "delay": 4,
+   "eco": 14,
+   "absorb": 5
+  },
+  "pause_factory": {
+   "name": "Tạm dừng nhà máy",
+   "cost": 0,
+   "upkeep": 0,
+   "delay": 0
+  }
+ },
+ "events": {
+  "smog": {
+   "chance_high": 0.35,
+   "chance_low": 0.02,
+   "aqi_high": 150,
+   "turns": 5,
+   "eco": -60,
+   "happy": -0.15
+  },
+  "greentech": {
+   "chance": 0.05,
+   "turns": 10,
+   "discount": 0.3
+  },
+  "leak": {
+   "chance_per_factory": 0.04,
+   "co2": 80,
+   "waste": 60,
+   "fix_cost": 1200,
+   "ignore_eco": -40,
+   "ignore_turns": 6
+  },
+  "heatwave": {
+   "chance": 0.04,
+   "turns": 4,
+   "demand": 1.25
+  },
+  "festival": {
+   "chance": 0.04,
+   "turns": 3,
+   "com_income": 1.3
+  }
+ },
+ "level_tuning": {
+  "p1": {
+   "pop": [
+    80,
+    420
+   ],
+   "turns": [
+    32,
+    40
+   ],
+   "money": [
+    4200,
+    5000
+   ],
+   "eco_star": [
+    20,
+    80
+   ]
+  },
+  "p2": {
+   "pop": [
+    380,
+    900
+   ],
+   "turns": [
+    44,
+    54
+   ],
+   "money": [
+    6000,
+    8000
+   ],
+   "aqi": [
+    130,
+    95
+   ],
+   "cash": [
+    4000,
+    15000
+   ],
+   "eco_star": [
+    80,
+    160
+   ]
+  },
+  "p3": {
+   "pop": [
+    900,
+    1900
+   ],
+   "turns": [
+    56,
+    70
+   ],
+   "money": [
+    9000,
+    12000
+   ],
+   "aqi": [
+    95,
+    70
+   ],
+   "cash": [
+    15000,
+    45000
+   ],
+   "eco_min": [
+    60,
+    220
+   ]
+  },
+  "star_turns_ratio": 0.7
+ }
+}

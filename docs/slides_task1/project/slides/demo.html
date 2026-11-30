@@ -1,0 +1,19 @@
+<section id="demo" data-transition="fade" style="background:#16302B;color:#F4F7F0;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:64px;font-weight:700;line-height:1.1;color:#F4F7F0">Demo: chạy 5 lượt liên tiếp</h2>
+<div style="display:flex;gap:48px">
+<img src="/_blob/bfaa3d2390ec5997c0dd95c330591cf1" alt="Ảnh chụp màn chơi Green City: lưới thành phố isometric với nhà, cây xanh, cối xay gió và thanh chỉ số phía trên" style="width:1000px;height:562px;object-fit:contain;background:#0E1F1B;border-radius:20px">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:6px;background:#0E1F1B;padding:28px;border:2px solid #2C4A43;border-radius:20px;font-family:'JetBrains Mono', 'Courier New', monospace">
+<p style="font-size:24px;color:#9FD38A">$ simulate.py --demo 5</p>
+<p style="font-size:24px;color:#F4F7F0">Lượt 1&#160;&#160;$2945&#160;&#160;Dân 9</p>
+<p style="font-size:24px;color:#F4F7F0">Lượt 2&#160;&#160;$2954&#160;&#160;Dân 15</p>
+<p style="font-size:24px;color:#F4F7F0">Lượt 3&#160;&#160;$2975&#160;&#160;Dân 19</p>
+<p style="font-size:24px;color:#F4F7F0">Lượt 4&#160;&#160;$3002&#160;&#160;Dân 22</p>
+<p style="font-size:24px;color:#E8B866">&#160;&#160;* mở bản vẽ Công viên</p>
+<p style="font-size:24px;color:#F4F7F0">Lượt 5&#160;&#160;$3035&#160;&#160;Dân 24</p>
+</div>
+<p style="font-size:26px;color:#BFD8D5;line-height:1.45">Trái: chạy trong game. Phải: chạy trên terminal, mỗi lượt gọi <span style="font-family:'JetBrains Mono', 'Courier New', monospace;color:#9FD38A">City.step()</span> một lần.</p>
+</div>
+</div>
+<aside>Phần demo có hai cách. Bên trái là ảnh chụp game thật: lưới thành phố isometric, các công trình và thanh chỉ số phía trên thay đổi sau mỗi lượt 5 giây. Bên phải là demo trên terminal bằng lệnh python tools/simulate.py --demo 5: đặt sẵn một nhà, một đường đi dạo, một cối xay gió ở màn 1, rồi gọi City.step năm lần. Dân số tăng từ 9 lên 24, tiền tăng đều mỗi lượt, đến lượt 4 thì mở bản vẽ Công viên. Sự kiện dùng seed cố định nên chạy lại bao nhiêu lần cũng ra đúng chuỗi này. Nếu có thời gian, nhóm chạy trực tiếp cho thầy cô xem.</aside>
+</section>
