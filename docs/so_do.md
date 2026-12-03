@@ -37,7 +37,7 @@ flowchart TB
     end
     Client -- pygbag --> WEB[WebAssembly<br/>trình duyệt]
     ON -- REST JSON --> API[FastAPI<br/>server/app.py]
-    API --> DB[(SQLite)]
+    API --> DB[(PostgreSQL / SQLite)]
 ```
 
 ## T2 – Sơ đồ quan hệ giữa các chỉ số

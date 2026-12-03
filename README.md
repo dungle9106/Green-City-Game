@@ -191,7 +191,7 @@ GreenCity/
 │   ├── online.py           # gọi server bảng xếp hạng ở luồng nền (web: XMLHttpRequest)
 │   ├── share.py replay.py  # mã thách đấu, ảnh chụp, clipboard; phát lại ván
 │   └── storage.py          # lưu tiến độ, bảng xếp hạng trên máy
-├── server/                 # FastAPI + SQLite (app.py, db.py, dev_server.py, Dockerfile); render.yaml, Procfile ở thư mục gốc
+├── server/                 # FastAPI + PostgreSQL/SQLite (app.py, db.py, dev_server.py, Dockerfile); render.yaml, Procfile ở thư mục gốc
 ├── tests/                  # kiểm thử tự động: mô phỏng, nội dung, xã hội, chế độ chơi, online/phát lại, sự kiện/nghiên cứu/
 │                           #   chính sách/nâng cấp/lưu trữ/cố vấn, nhập liệu phím-chuột, mở thử mọi màn hình
 ├── tools/                  # simulate.py (cân bằng), check_code.py, coverage_lite.py, i18n_audit.py
@@ -207,11 +207,11 @@ GreenCity/
 
 ### Leaderboard online
 
-Server là `server/app.py` (FastAPI + SQLite). API v2: `POST /api/v2/scores`, `GET /api/v2/leaderboard?board=…`, `POST /api/v2/shares`, `GET /api/v2/shares/{mã}`. Bảng (`board`): `level:1–48`, `daily:YYYYMMDD`, `boss:0–5`, `scenario:<id>`, `run`. Server kiểm tra mọi dữ liệu gửi lên, giới hạn 30 lần ghi mỗi phút cho mỗi địa chỉ IP, và cho phép gọi từ trình duyệt (CORS) để bản web dùng được. Tài liệu API tự sinh ở `/docs`.
+Server là `server/app.py` (FastAPI). Dữ liệu lưu ở **PostgreSQL** nếu có biến môi trường `DATABASE_URL`, không có thì dùng SQLite (`server/greencity.db`); `/api/health` cho biết đang dùng loại nào. API v2: `POST /api/v2/scores`, `GET /api/v2/leaderboard?board=…`, `POST /api/v2/shares`, `GET /api/v2/shares/{mã}`. Bảng (`board`): `level:1–48`, `daily:YYYYMMDD`, `boss:0–5`, `scenario:<id>`, `run`. Server kiểm tra mọi dữ liệu gửi lên, giới hạn 30 lần ghi mỗi phút cho mỗi địa chỉ IP, và cho phép gọi từ trình duyệt (CORS) để bản web dùng được. Tài liệu API tự sinh ở `/docs`.
 
 Đưa server lên mạng (chọn một cách):
-- **Render:** đẩy repo lên GitHub → Render → *New → Blueprint* → chọn repo (dùng `render.yaml`). Gói miễn phí không có ổ đĩa lâu dài, nên dữ liệu SQLite mất khi server khởi động lại; muốn giữ dữ liệu thì dùng gói có *Persistent Disk* (bỏ chú thích mục `disk` trong `render.yaml`).
-- **Railway:** *New Project → Deploy from GitHub repo*; Railway đọc `Procfile`. Thêm một *Volume* (vd. gắn vào `/data`) và đặt biến `GREENCITY_DB=/data/greencity.db` để giữ dữ liệu.
+- **Render + Neon:** tạo cơ sở dữ liệu PostgreSQL ở [neon.com](https://neon.com), chép chuỗi kết nối `postgresql://…`. Render → *New → Blueprint* → chọn repo (dùng `render.yaml`) → dán chuỗi đó vào `DATABASE_URL`. Không đưa chuỗi kết nối lên GitHub vì nó chứa mật khẩu. (PostgreSQL miễn phí của chính Render hết hạn sau 30 ngày.)
+- **Railway:** *New Project → Deploy from GitHub repo*; Railway đọc `Procfile`. Thêm PostgreSQL và đặt biến `DATABASE_URL`, hoặc thêm một *Volume* (vd. gắn vào `/data`) và đặt `GREENCITY_DB=/data/greencity.db`.
 - **Docker / máy chủ riêng:** `docker build -f server/Dockerfile -t greencity-api .` rồi `docker run -p 8000:8000 -v greencity-data:/data greencity-api`.
 
 Sau khi có địa chỉ (vd. `https://greencity-api.onrender.com`), mở `/api/health` để kiểm tra, rồi ghi địa chỉ vào `"api_url"` trong `data/online.json` và build lại bản web (hoặc đặt biến `GREENCITY_API` khi chạy trên máy). Màn *Xếp hạng* hiện "trực tuyến" là đã kết nối được.

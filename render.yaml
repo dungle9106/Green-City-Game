@@ -1,7 +1,8 @@
 # Render Blueprint cho server bảng xếp hạng Green City (FastAPI).
 # Dùng: đẩy repo lên GitHub → Render → New → Blueprint → chọn repo này.
-# Lưu ý: gói miễn phí của Render không có ổ đĩa lâu dài, file SQLite sẽ mất khi server khởi động lại.
-# Muốn giữ dữ liệu: dùng gói có Persistent Disk (bỏ chú thích mục disk) hoặc Railway có Volume.
+# Render sẽ hỏi DATABASE_URL: dán chuỗi kết nối PostgreSQL (vd. tạo miễn phí ở https://neon.com).
+# Không ghi chuỗi kết nối vào file này vì nó chứa mật khẩu.
+# Để trống DATABASE_URL thì server dùng SQLite trong ổ tạm và mất dữ liệu khi khởi động lại.
 services:
   - type: web
     name: greencity-api
@@ -13,10 +14,5 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.7"
-      - key: GREENCITY_DB
-        value: /tmp/greencity.db
-    # disk:
-    #   name: greencity-data
-    #   mountPath: /var/data
-    #   sizeGB: 1
-    # (khi bật disk, đổi GREENCITY_DB thành /var/data/greencity.db)
+      - key: DATABASE_URL
+        sync: false

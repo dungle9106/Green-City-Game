@@ -39,7 +39,7 @@ class H(BaseHTTPRequestHandler):
         q = parse_qs(u.query)
         try:
             if u.path == "/api/health":
-                return self._send(200, {"ok": True, "version": 2})
+                return self._send(200, {"ok": True, "version": 2, "db": con.kind})
             if u.path == "/api/leaderboard":
                 return self._send(200, db.level_leaderboard(con, int(q.get("level", ["1"])[0])))
             if u.path == "/api/leaderboard/stars":

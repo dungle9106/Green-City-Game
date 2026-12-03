@@ -74,7 +74,7 @@ def _dump(m):
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "version": 2}
+    return {"ok": True, "version": 2, "db": con.kind}
 
 
 @app.post("/api/runs")

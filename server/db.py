@@ -1,14 +1,20 @@
-"""Task 5 – Tầng dữ liệu SQLite cho leaderboard / tiến độ (chỉ dùng thư viện chuẩn).
+"""Task 5 – Tầng dữ liệu cho leaderboard / tiến độ: PostgreSQL hoặc SQLite.
+
+  Có biến môi trường DATABASE_URL  → PostgreSQL (cần gói psycopg, dùng khi deploy để không mất dữ liệu)
+  Không có                         → SQLite, file GREENCITY_DB hoặc server/greencity.db (chỉ dùng thư viện chuẩn)
 
 Bảng:
   players(id, name UNIQUE, created_at)
   progress(player_id, level, stars, best_turns, best_seconds)   -- tiến độ 48 cấp độ
-  achievements(player_id, ach_id, unlocked_at)                  -- 25 thành tựu
+  achievements(player_id, ach_id, unlocked_at)                  -- 38 thành tựu
   runs(id, player_id, level, stars, turns, seconds, eco, co2_cut, money, pop, created_at)
-Có thể đổi sang PostgreSQL bằng cách thay hàm connect() (câu SQL là chuẩn).
+  scores, shares: xem phần API v2 bên dưới
+Câu SQL viết theo phần chung của hai hệ; khác biệt còn lại (dấu ?, kiểu số) xử lý trong lớp Conn.
 """
+import functools
 import os
 import sqlite3
+import threading
 import time
 
 DB_PATH = os.environ.get("GREENCITY_DB", os.path.join(os.path.dirname(os.path.abspath(__file__)), "greencity.db"))
@@ -43,23 +49,105 @@ CREATE INDEX IF NOT EXISTS idx_runs_level ON runs(level, turns, seconds);
 """
 
 
+class Conn:
+    """Một kết nối dùng chung cho mọi luồng của server; mỗi lần gọi hàm trong module này là một giao dịch."""
+
+    def __init__(self, path=None, url=None):
+        self.url, self.path = url, path or DB_PATH
+        self.kind = "postgresql" if url else "sqlite"
+        self.lock, self.depth = threading.RLock(), 0
+        self.raw = None
+        self._open()
+        with self:
+            for stmt in (SCHEMA + SCHEMA_V2).split(";"):
+                if stmt.strip():
+                    self.execute(self._ddl(stmt))
+
+    def _ddl(self, stmt):
+        if not self.url:
+            return stmt
+        # REAL của PostgreSQL chỉ có 4 byte, không đủ cho mốc thời gian
+        return (stmt.replace("INTEGER PRIMARY KEY AUTOINCREMENT", "BIGSERIAL PRIMARY KEY")
+                .replace("INTEGER", "BIGINT").replace("REAL", "DOUBLE PRECISION"))
+
+    def _open(self):
+        if self.url:
+            import psycopg
+            from psycopg.rows import dict_row
+            # prepare_threshold=None: chạy được qua pgbouncer (địa chỉ "pooler" của Neon, Supabase)
+            self.raw = psycopg.connect(self.url, row_factory=dict_row, prepare_threshold=None, connect_timeout=15)
+        else:
+            self.raw = sqlite3.connect(self.path, check_same_thread=False)
+            self.raw.row_factory = sqlite3.Row
+
+    def _ensure_alive(self):
+        """Dịch vụ PostgreSQL miễn phí ngắt kết nối khi rảnh: kiểm tra trước mỗi giao dịch, hỏng thì nối lại."""
+        if not self.url:
+            return
+        import psycopg
+        try:
+            self.raw.execute("SELECT 1")
+        except psycopg.Error:
+            self.raw.close()
+            self._open()
+
+    def __enter__(self):
+        self.lock.acquire()
+        try:
+            if self.depth == 0:
+                self._ensure_alive()
+        except BaseException:
+            self.lock.release()
+            raise
+        self.depth += 1
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.depth -= 1
+        try:
+            if self.depth == 0:
+                if exc_type is None:
+                    self.raw.commit()
+                elif not (self.url and self.raw.closed):
+                    self.raw.rollback()
+        finally:
+            self.lock.release()
+
+    def execute(self, sql, args=()):
+        if self.url:
+            sql = sql.replace("?", "%s")
+            args = tuple(a.replace("\x00", "") if isinstance(a, str) else a for a in args)   # PostgreSQL cấm ký tự NUL
+        return self.raw.execute(sql, args)
+
+    def close(self):
+        self.raw.close()
+
+
 def connect(path=None):
-    con = sqlite3.connect(path or DB_PATH, check_same_thread=False)
-    con.row_factory = sqlite3.Row
-    con.executescript(SCHEMA)
-    return con
+    """path: ép dùng file SQLite (kiểm thử). Không có path thì theo DATABASE_URL."""
+    return Conn(path) if path else Conn(url=os.environ.get("DATABASE_URL", "").strip() or None)
 
 
+def transaction(fn):
+    """Chạy fn(con, …) trong một giao dịch: xong thì commit, lỗi thì rollback. Gọi lồng nhau vẫn là một giao dịch."""
+    @functools.wraps(fn)
+    def run(con, *args, **kw):
+        with con:
+            return fn(con, *args, **kw)
+    return run
+
+
+@transaction
 def get_player(con, name):
-    name = (name or "Thị trưởng").strip()[:40]
+    name = (name or "Thị trưởng").replace("\x00", "").strip()[:40]
     row = con.execute("SELECT id FROM players WHERE name=?", (name,)).fetchone()
-    if row:
-        return row["id"]
-    cur = con.execute("INSERT INTO players(name, created_at) VALUES(?,?)", (name, time.time()))
-    con.commit()
-    return cur.lastrowid
+    if not row:
+        con.execute("INSERT INTO players(name, created_at) VALUES(?,?) ON CONFLICT DO NOTHING", (name, time.time()))
+        row = con.execute("SELECT id FROM players WHERE name=?", (name,)).fetchone()
+    return row["id"]
 
 
+@transaction
 def submit_run(con, rec):
     pid = get_player(con, rec.get("player"))
     now = time.time()
@@ -77,11 +165,11 @@ def submit_run(con, rec):
             con.execute("INSERT INTO progress VALUES(?,?,?,?,?)",
                         (pid, rec["level"], rec["stars"], rec["turns"], rec["seconds"]))
     for a in rec.get("achievements", []) or []:
-        con.execute("INSERT OR IGNORE INTO achievements VALUES(?,?,?)", (pid, a, now))
-    con.commit()
+        con.execute("INSERT INTO achievements VALUES(?,?,?) ON CONFLICT DO NOTHING", (pid, a, now))
     return pid
 
 
+@transaction
 def level_leaderboard(con, level, limit=20):
     rows = con.execute(
         "SELECT p.name AS player, r.stars AS stars, r.best_turns AS turns, r.best_seconds AS seconds "
@@ -90,13 +178,15 @@ def level_leaderboard(con, level, limit=20):
     return [dict(r) for r in rows]
 
 
+@transaction
 def stars_leaderboard(con, limit=20):
     rows = con.execute(
-        "SELECT p.name AS player, SUM(r.stars) AS stars, COUNT(*) AS levels FROM progress r "
+        "SELECT p.name AS player, CAST(SUM(r.stars) AS INTEGER) AS stars, COUNT(*) AS levels FROM progress r "
         "JOIN players p ON p.id=r.player_id GROUP BY p.id ORDER BY stars DESC, levels DESC LIMIT ?", (limit,)).fetchall()
     return [dict(r) for r in rows]
 
 
+@transaction
 def player_progress(con, name):
     pid = get_player(con, name)
     lv = [dict(r) for r in con.execute("SELECT level, stars, best_turns, best_seconds FROM progress WHERE player_id=?"
@@ -130,18 +220,6 @@ SHARE_MAX = 60000
 SHARE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"     # bỏ I, O, 0, 1 cho dễ đọc
 
 
-def connect_v2(con):
-    con.executescript(SCHEMA_V2)
-    return con
-
-
-_connect_v1 = connect
-
-
-def connect(path=None):   # noqa: F811 – mở rộng hàm connect ở trên: tạo thêm bảng v2
-    return connect_v2(_connect_v1(path))
-
-
 def clean_name(name):
     name = _re.sub(r"[\x00-\x1f\x7f]", "", str(name or "")).strip()[:24]
     return name or "Thị trưởng"
@@ -168,18 +246,19 @@ def clean_score(rec):
     return out
 
 
+@transaction
 def submit_score(con, rec):
     rec = clean_score(rec)
     pid = get_player(con, rec["player"])
     con.execute("INSERT INTO scores(player_id, board, stars, turns, seconds, score, eco, pop, created_at)"
                 " VALUES(?,?,?,?,?,?,?,?,?)", (pid, rec["board"], rec["stars"], rec["turns"], rec["seconds"],
                                                rec["score"], rec["eco"], rec["pop"], time.time()))
-    con.commit()
     if rec["board"].startswith("level:"):           # giữ bảng tiến độ / tổng sao cũ
         submit_run(con, dict(rec, level=int(rec["board"][6:])))
     return pid
 
 
+@transaction
 def board_leaderboard(con, board, limit=20):
     """Thành tích tốt nhất của mỗi người chơi trên một bảng."""
     if not BOARD_RE.match(board or ""):
@@ -191,10 +270,11 @@ def board_leaderboard(con, board, limit=20):
         "  SELECT p.name AS player, s.stars, s.turns, s.seconds, s.score,"
         "         ROW_NUMBER() OVER (PARTITION BY s.player_id ORDER BY %s) AS rk"
         "  FROM scores s JOIN players p ON p.id = s.player_id WHERE s.board = ?"
-        ") WHERE rk = 1 ORDER BY %s LIMIT ?" % (order, order.replace("s.", "")), (board, limit)).fetchall()
+        ") AS best WHERE rk = 1 ORDER BY %s LIMIT ?" % (order, order.replace("s.", "")), (board, limit)).fetchall()
     return [dict(r) for r in rows]
 
 
+@transaction
 def create_share(con, kind, code):
     if kind not in SHARE_KINDS:
         raise ValueError("kind không hợp lệ")
@@ -206,15 +286,13 @@ def create_share(con, kind, code):
         return row["id"]
     for _ in range(20):
         sid = "".join(_random.choice(SHARE_ALPHABET) for _ in range(6))
-        try:
-            con.execute("INSERT INTO shares VALUES(?,?,?,?)", (sid, kind, code, time.time()))
-            con.commit()
+        cur = con.execute("INSERT INTO shares VALUES(?,?,?,?) ON CONFLICT DO NOTHING", (sid, kind, code, time.time()))
+        if cur.rowcount == 1:
             return sid
-        except sqlite3.IntegrityError:
-            continue
     raise ValueError("không tạo được mã")
 
 
+@transaction
 def get_share(con, sid):
     sid = str(sid or "").strip().upper()
     if not _re.match(r"^[%s]{6}$" % SHARE_ALPHABET, sid):
