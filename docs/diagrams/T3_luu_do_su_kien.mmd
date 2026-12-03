@@ -1,16 +1,24 @@
 flowchart TB
-    S[Mỗi lượt] --> P1[Chính sách pending: left − 1]
+    S[Mỗi lượt] --> P1[Chính sách đang chờ: left − 1]
     P1 --> P2{left = 0?}
-    P2 -- Có --> P3[Chuyển active<br/>thuế carbon / xe buýt]
+    P2 -- Có --> P3[Có hiệu lực<br/>thuế carbon, xe buýt điện, hạn chế nhựa,<br/>tiết kiệm điện, điện áp mái, làn xe đạp]
     P2 -- Không --> R
     P3 --> R[Trồng rừng: tuổi + 1<br/>hiệu quả = tuổi / 4]
-    R --> E0["rng = Random(seed màn)"]
+    R --> E0["Sự kiện: rng = Random(seed màn)"]
     E0 --> E1{AQI ≥ 150?}
     E1 -- Có --> E2[Khói bụi p=35%]
-    E1 -- Không --> E3[Khói bụi p=2%]
+    E1 -- Không --> E3[Khói bụi p=2%<br/>chỉ khi AQI > 60]
     E0 --> G[Công nghệ xanh p=5%<br/>−30% chi phí 10 lượt]
+    E0 --> H[Nắng nóng p=4%: cầu điện +25%<br/>Lễ hội p=4%: thương mại +30%]
     E0 --> K{Có nhà máy?}
     K -- Có --> K1[Rò rỉ p=4%×số nhà máy]
     K1 --> K2{Người chơi chi tiền?}
     K2 -- Có --> K3[Dọn rác, −$1200]
     K2 -- Không --> K4[−40 lá trong 6 lượt]
+    R --> D0["Thiên tai theo vùng đất (từ màn 5)<br/>rng2 riêng"]
+    D0 --> D1[Lũ lụt p=2%]
+    D0 --> D2[Hạn hán p=2.5%<br/>3 lượt: cây hút CO₂ ×0.7]
+    D0 --> D3[Bão p=1.8%<br/>2 lượt: điện gió ×0.5]
+    D1 --> D4{Chi tiền đắp đê?}
+    D4 -- Có --> D5[An toàn<br/>−$500 / 900 / 1400]
+    D4 -- Không --> D6[Tối đa 3 công trình −35% độ bền<br/>rác +20]

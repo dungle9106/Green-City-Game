@@ -26,7 +26,7 @@
         <mxCell id="demo" value="&lt;b&gt;Phá dỡ&lt;/b&gt;,&lt;br&gt;xây công trình mới" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=14;" vertex="1" parent="1">
           <mxGeometry x="620" y="475" width="220" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="turn" value="&lt;b&gt;Hết 5 giây → sang lượt mới&lt;/b&gt;&lt;br&gt;cập nhật tiền, dân số, CO₂, rác" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=14;" vertex="1" parent="1">
+        <mxCell id="turn" value="&lt;b&gt;Hết 7 giây → sang lượt mới&lt;/b&gt;&lt;br&gt;cập nhật tiền, dân số, CO₂, rác" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=14;" vertex="1" parent="1">
           <mxGeometry x="280" y="580" width="260" height="60" as="geometry" />
         </mxCell>
         <mxCell id="d2" value="Đạt mục tiêu&lt;br&gt;của màn?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=14;" vertex="1" parent="1">

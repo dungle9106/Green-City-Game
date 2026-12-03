@@ -6,15 +6,16 @@ Các sơ đồ viết bằng Mermaid (dán vào https://mermaid.live hoặc xem 
 
 ```mermaid
 flowchart LR
-    A[Bắt đầu lượt] --> B[Người chơi quyết định<br/>xây / nâng cấp / chính sách / thu bong bóng]
+    A[Bắt đầu lượt] --> B[Người chơi quyết định<br/>xây / nâng cấp / chính sách / thuế<br/>nghiên cứu / mua đất / thu bong bóng]
     B --> C{Hết 7 giây<br/>hoặc bấm 'Lượt tiếp'}
     C --> D["City.step()"]
-    D --> D1[Thu tiền thuê − phí duy trì]
-    D1 --> D2[Cập nhật CO₂, AQI, rác]
-    D2 --> D3[Dân số dịch về mục tiêu]
-    D3 --> D4[Chính sách đếm trễ + sự kiện ngẫu nhiên]
-    D4 --> E{Đạt mọi mục tiêu?}
-    E -- Có --> W[Thắng → tính sao → lưu tiến độ → API]
+    D --> D1[Cộng thu nhập ròng<br/>và vật liệu]
+    D1 --> D2[Cập nhật CO₂, rác]
+    D2 --> D3[Dân số dịch 30%<br/>về mục tiêu]
+    D3 --> D4[Công trình giảm độ bền<br/>cháy nổ, mở bản vẽ]
+    D4 --> D5[Chính sách đếm trễ, sự kiện<br/>nghiên cứu, yêu cầu của dân]
+    D5 --> E{Đạt mọi mục tiêu?}
+    E -- Có --> W[Thắng → tính sao<br/>→ lưu tiến độ → API]
     E -- Không --> F{Hết lượt / phá sản?}
     F -- Có --> L[Thua → màn tổng kết]
     F -- Không --> A
@@ -23,15 +24,20 @@ flowchart LR
 ```mermaid
 flowchart TB
     subgraph Client["Client – Python + Pygame (pygame-ce)"]
-      M[main.py<br/>asyncio loop] --> APP[game/app.py<br/>Scenes & HUD]
-      APP --> R[game/render.py<br/>isometric]
-      APP --> C[game/city.py<br/>mô phỏng]
-      C --> P[policies.py] & E[events.py]
-      APP --> S[storage.py]
+      M[main.py<br/>asyncio loop] --> EN[game/engine.py<br/>Game, cảm ứng, chuyển màn hình]
+      EN --> SC[game/scenes/<br/>menu, màn chơi, tổng kết, tạo màn…]
+      SC --> R[game/render*.py, art*.py<br/>đồ họa isometric]
+      SC --> C[game/city.py<br/>mô phỏng theo lượt]
+      C --> P[policies.py<br/>events.py]
+      C --> SO[society.py<br/>thuế, việc làm, dịch vụ công]
+      C --> T[tech.py<br/>citizens.py]
+      SC --> S[storage.py, savegame.py<br/>lưu tiến độ, ván dở]
+      SC --> RP[share.py, replay.py<br/>thách đấu, phát lại]
+      SC --> ON[online.py<br/>gọi server ở luồng nền]
     end
     Client -- pygbag --> WEB[WebAssembly<br/>trình duyệt]
-    S -- REST JSON --> API[FastAPI<br/>server/app.py]
-    API --> DB[(SQLite / PostgreSQL)]
+    ON -- REST JSON --> API[FastAPI<br/>server/app.py]
+    API --> DB[(SQLite)]
 ```
 
 ## T2 – Sơ đồ quan hệ giữa các chỉ số
@@ -40,43 +46,66 @@ flowchart TB
 flowchart LR
     RES[Nhà ở] -->|+ dân| POP[Dân số]
     RES -->|− điện| EN[Năng lượng]
+    RES -->|− nước| WA[Nước sạch]
     COM[Thương mại] -->|++ tiền| B[Ngân sách]
-    IND[Nhà máy hóa chất] -->|+++ tiền| B
-    IND -->|++ CO₂, −− lá, + rác| CO2[CO₂ / AQI]
+    COM -->|+ chỗ làm| JOB[Việc làm]
+    IND[Nhà máy] -->|+++ tiền| B
+    IND -->|+ chỗ làm| JOB
+    IND -->|++ CO₂| CO2[CO₂ / AQI]
+    IND -->|làm bẩn nguồn nước| WA
     COAL[Nhiệt điện than] -->|+ điện| EN
     COAL -->|++ CO₂| CO2
     GREEN[Công viên / rừng / đường dạo] -->|hấp thụ CO₂| CO2
     GREEN -->|+ lá, + tiền thuê lân cận| ECO[Điểm lá xanh]
-    REN[Gió / mặt trời] -->|+ điện sạch| EN
+    REN[Gió / mặt trời / thủy điện] -->|+ điện sạch| EN
     REC[Trạm xử lý rác] -->|− rác| W[Rác]
-    CO2 -->|AQI > 100 trừ lá| ECO
-    W -->|trừ lá, giảm vui| ECO
-    EN -->|thiếu điện: thu nhập ×0.5–1| B
-    ECO -->|lá > 0: tiền thuê +25%| B
-    ECO -->|tích lũy lá| UP[Nâng cấp chung cư]
+    REC -->|+ vật liệu| MAT[Vật liệu]
+    WS[Xưởng vật liệu] -->|+ vật liệu| MAT
+    INF[Tháp nước / nhà máy nước] -->|+ nước| WA
+    BUS[Xe buýt / tàu điện] -->|+ sức chứa| TR[Giao thông]
+    POP -->|lượt đi lại| TR
     POP -->|khách hàng| COM
-    ECO & CO2 & EN & W --> HAP[Mức vui] --> POP
+    TR -->|kẹt xe: CO₂ tới +50%| CO2
+    CO2 -->|AQI > 100 trừ lá| ECO
+    W -->|trừ lá| ECO
+    EN -->|thiếu điện: thu nhập ×0.5–1| B
+    ECO -->|thu nhập −30% đến +25%| B
+    ECO -->|tích lũy lá| UP[Nâng cấp, hạng xanh, nghiên cứu]
+    MAT --> UP
+    TAX[Thuế suất 0–20%] -->|thuế cao: thu nhiều| B
+    SVC[Y tế / an ninh] --> HAP
+    TAX -->|thuế cao: kém vui| HAP
+    ECO & CO2 & EN & W & WA & TR & JOB --> HAP[Độ hài lòng]
+    HAP --> POP
 ```
 
 ## T3 – Lưu đồ xử lý lượt và sự kiện ngẫu nhiên
 
 ```mermaid
 flowchart TB
-    S[Mỗi lượt] --> P1[Chính sách pending: left − 1]
+    S[Mỗi lượt] --> P1[Chính sách đang chờ: left − 1]
     P1 --> P2{left = 0?}
-    P2 -- Có --> P3[Chuyển active<br/>thuế carbon / xe buýt]
+    P2 -- Có --> P3[Có hiệu lực<br/>thuế carbon, xe buýt điện, hạn chế nhựa,<br/>tiết kiệm điện, điện áp mái, làn xe đạp]
     P2 -- Không --> R
     P3 --> R[Trồng rừng: tuổi + 1<br/>hiệu quả = tuổi / 4]
-    R --> E0["rng = Random(seed màn)"]
+    R --> E0["Sự kiện: rng = Random(seed màn)"]
     E0 --> E1{AQI ≥ 150?}
     E1 -- Có --> E2[Khói bụi p=35%]
-    E1 -- Không --> E3[Khói bụi p=2%]
+    E1 -- Không --> E3[Khói bụi p=2%<br/>chỉ khi AQI > 60]
     E0 --> G[Công nghệ xanh p=5%<br/>−30% chi phí 10 lượt]
+    E0 --> H[Nắng nóng p=4%: cầu điện +25%<br/>Lễ hội p=4%: thương mại +30%]
     E0 --> K{Có nhà máy?}
     K -- Có --> K1[Rò rỉ p=4%×số nhà máy]
     K1 --> K2{Người chơi chi tiền?}
     K2 -- Có --> K3[Dọn rác, −$1200]
     K2 -- Không --> K4[−40 lá trong 6 lượt]
+    R --> D0["Thiên tai theo vùng đất (từ màn 5)<br/>rng2 riêng"]
+    D0 --> D1[Lũ lụt p=2%]
+    D0 --> D2[Hạn hán p=2.5%<br/>3 lượt: cây hút CO₂ ×0.7]
+    D0 --> D3[Bão p=1.8%<br/>2 lượt: điện gió ×0.5]
+    D1 --> D4{Chi tiền đắp đê?}
+    D4 -- Có --> D5[An toàn<br/>−$500 / 900 / 1400]
+    D4 -- Không --> D6[Tối đa 3 công trình −35% độ bền<br/>rác +20]
 ```
 
 ## T4 – Lưu đồ mô phỏng cân bằng
@@ -98,6 +127,7 @@ erDiagram
     PLAYERS ||--o{ PROGRESS : "đạt"
     PLAYERS ||--o{ ACHIEVEMENTS : "mở khóa"
     PLAYERS ||--o{ RUNS : "chơi"
+    PLAYERS ||--o{ SCORES : "ghi điểm (API v2)"
     PLAYERS { int id PK
               string name UK
               float created_at }
@@ -107,7 +137,7 @@ erDiagram
                int best_turns
                float best_seconds }
     ACHIEVEMENTS { int player_id FK
-                   string ach_id "25 loại"
+                   string ach_id "38 loại"
                    float unlocked_at }
     RUNS { int id PK
            int player_id FK
@@ -116,5 +146,39 @@ erDiagram
            int turns
            float seconds
            int eco
-           int co2_cut }
+           int co2_cut
+           int money
+           int pop
+           float created_at }
+    SCORES { int id PK
+             int player_id FK
+             string board "level:N, daily, boss, scenario, run"
+             int stars
+             int turns
+             float seconds
+             int score
+             int eco
+             int pop
+             float created_at }
+    SHARES { string id PK "mã ngắn 6 ký tự"
+             string kind "replay, challenge, level"
+             string code
+             float created_at }
 ```
+
+## Ảnh chụp game (phiên bản hiện tại)
+
+| Ảnh | Nội dung |
+|---|---|
+| [01_menu](screenshots/01_menu.png) | Menu chính |
+| [02_intro](screenshots/02_intro.png) | Giới thiệu màn và mục tiêu |
+| [03_choi](screenshots/03_choi.png) | Màn chơi chính |
+| [04_dashboard](screenshots/04_dashboard.png) | Dashboard chỉ số |
+| [05_chinh_sach](screenshots/05_chinh_sach.png) | Bảng 8 chính sách |
+| [06_dat_cong_trinh](screenshots/06_dat_cong_trinh.png) | Đặt công trình, xem trước tác động |
+| [07_chon_man](screenshots/07_chon_man.png) | Chọn màn (48 màn) |
+| [08_ngan_sach](screenshots/08_ngan_sach.png) | Ngân sách, thuế và giao thương |
+| [09_nghien_cuu](screenshots/09_nghien_cuu.png) | Cây công nghệ |
+| [10_lop_ban_do](screenshots/10_lop_ban_do.png) | Lớp bản đồ môi trường lân cận |
+| [11_thu_thach_trum](screenshots/11_thu_thach_trum.png) | Thử thách trùm |
+| [12_tong_ket](screenshots/12_tong_ket.png) | Màn tổng kết |

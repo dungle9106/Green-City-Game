@@ -2,8 +2,8 @@
 <h2 style="font-size:64px;font-weight:700;line-height:1.1">API REST: FastAPI + SQLite</h2>
 <table style="font-size:26px;color:#16302B">
 <tr><th style="width:44%;text-align:left">Endpoint</th><th style="width:56%;text-align:left">Dùng để</th></tr>
-<tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace">POST /api/runs</td><td>Gửi kết quả một màn: tên, màn, sao, số lượt, thời gian</td></tr>
-<tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace">GET /api/leaderboard?level=N</td><td>Bảng xếp hạng của màn N (ít lượt nhất)</td></tr>
+<tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace">POST /api/v2/scores</td><td>Gửi kết quả một màn: tên, màn, sao, số lượt, thời gian</td></tr>
+<tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace">GET /api/v2/leaderboard?board=…</td><td>Bảng xếp hạng: màn, ngày, trùm, kịch bản, hành trình</td></tr>
 <tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace">GET /api/leaderboard/stars</td><td>Xếp hạng theo tổng số sao</td></tr>
 <tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace">GET /api/progress/{tên}</td><td>Tiến độ 48 màn và thành tựu của một người</td></tr>
 <tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace">GET /api/health</td><td>Kiểm tra server đang chạy</td></tr>
@@ -11,12 +11,12 @@
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
 <div style="display:flex;flex-direction:column;gap:12px;background:#E6F1E0;padding:32px;border-radius:20px">
 <h3 style="font-size:32px;font-weight:700">Không có mạng vẫn chơi được</h3>
-<p style="font-size:26px;color:#4A5A52;line-height:1.45">Gọi API với timeout 1 giây; lỗi thì bỏ qua và lưu vào save_data.json.</p>
+<p style="font-size:26px;color:#4A5A52;line-height:1.45">Gọi API ở luồng nền; lỗi thì bỏ qua và lưu vào save_data.json.</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:12px;background:#E6F1E0;padding:32px;border-radius:20px">
-<h3 style="font-size:32px;font-weight:700">4 bảng dữ liệu</h3>
-<p style="font-size:26px;color:#4A5A52;line-height:1.45">players · progress · achievements · runs. Có thêm dev_server.py chạy không cần cài gì.</p>
+<h3 style="font-size:32px;font-weight:700">6 bảng dữ liệu</h3>
+<p style="font-size:26px;color:#4A5A52;line-height:1.45">players · progress · achievements · runs · scores · shares. Có thêm dev_server.py chạy không cần cài gì.</p>
 </div>
 </div>
-<aside>Phần API viết bằng FastAPI, dữ liệu lưu trong SQLite với bốn bảng. Khi người chơi xong một màn, game gửi POST /api/runs. Màn bảng xếp hạng gọi các endpoint GET. FastAPI còn tự sinh trang tài liệu ở đường dẫn /docs, có thể mở ra cho thầy cô xem. Điểm quan trọng là game không phụ thuộc server: mỗi lần gọi chỉ chờ tối đa 1 giây, lỗi thì bỏ qua và vẫn lưu tiến độ trên máy. Ngoài ra có dev_server.py dùng thư viện chuẩn của Python, chạy được mà không cần cài FastAPI.</aside>
+<aside>Phần API viết bằng FastAPI, dữ liệu lưu trong SQLite với sáu bảng. Khi người chơi xong một màn, game gửi POST /api/v2/scores. Màn bảng xếp hạng gọi các endpoint GET. FastAPI còn tự sinh trang tài liệu ở đường dẫn /docs, có thể mở ra cho thầy cô xem. Điểm quan trọng là game không phụ thuộc server: API được gọi ở luồng nền, lỗi thì bỏ qua và vẫn lưu tiến độ trên máy. Ngoài ra có dev_server.py dùng thư viện chuẩn của Python, chạy được mà không cần cài FastAPI.</aside>
 </section>

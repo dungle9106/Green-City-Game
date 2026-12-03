@@ -2,6 +2,7 @@ erDiagram
     PLAYERS ||--o{ PROGRESS : "đạt"
     PLAYERS ||--o{ ACHIEVEMENTS : "mở khóa"
     PLAYERS ||--o{ RUNS : "chơi"
+    PLAYERS ||--o{ SCORES : "ghi điểm (API v2)"
     PLAYERS { int id PK
               string name UK
               float created_at }
@@ -11,7 +12,7 @@ erDiagram
                int best_turns
                float best_seconds }
     ACHIEVEMENTS { int player_id FK
-                   string ach_id "25 loại"
+                   string ach_id "38 loại"
                    float unlocked_at }
     RUNS { int id PK
            int player_id FK
@@ -20,4 +21,21 @@ erDiagram
            int turns
            float seconds
            int eco
-           int co2_cut }
+           int co2_cut
+           int money
+           int pop
+           float created_at }
+    SCORES { int id PK
+             int player_id FK
+             string board "level:N, daily, boss, scenario, run"
+             int stars
+             int turns
+             float seconds
+             int score
+             int eco
+             int pop
+             float created_at }
+    SHARES { string id PK "mã ngắn 6 ký tự"
+             string kind "replay, challenge, level"
+             string code
+             float created_at }

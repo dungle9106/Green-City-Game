@@ -3,5 +3,5 @@ __pycache__/
 save_data.json
 server/greencity.db
 build/
-screenshots/
+/screenshots/
 replays/

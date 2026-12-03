@@ -1,13 +1,14 @@
 flowchart LR
-    A[Bắt đầu lượt] --> B[Người chơi quyết định<br/>xây / nâng cấp / chính sách / thu bong bóng]
-    B --> C{Hết 3 giây<br/>hoặc bấm 'Lượt tiếp'}
+    A[Bắt đầu lượt] --> B[Người chơi quyết định<br/>xây / nâng cấp / chính sách / thuế<br/>nghiên cứu / mua đất / thu bong bóng]
+    B --> C{Hết 7 giây<br/>hoặc bấm 'Lượt tiếp'}
     C --> D["City.step()"]
-    D --> D1[Thu tiền thuê − phí duy trì]
-    D1 --> D2[Cập nhật CO₂, AQI, rác]
-    D2 --> D3[Dân số dịch về mục tiêu]
-    D3 --> D4[Chính sách đếm trễ + sự kiện ngẫu nhiên]
-    D4 --> E{Đạt mọi mục tiêu?}
-    E -- Có --> W[Thắng → tính sao → lưu tiến độ → API]
+    D --> D1[Cộng thu nhập ròng<br/>và vật liệu]
+    D1 --> D2[Cập nhật CO₂, rác]
+    D2 --> D3[Dân số dịch 30%<br/>về mục tiêu]
+    D3 --> D4[Công trình giảm độ bền<br/>cháy nổ, mở bản vẽ]
+    D4 --> D5[Chính sách đếm trễ, sự kiện<br/>nghiên cứu, yêu cầu của dân]
+    D5 --> E{Đạt mọi mục tiêu?}
+    E -- Có --> W[Thắng → tính sao<br/>→ lưu tiến độ → API]
     E -- Không --> F{Hết lượt / phá sản?}
     F -- Có --> L[Thua → màn tổng kết]
     F -- Không --> A

@@ -148,8 +148,8 @@ Trích `docs/balance_report.md` (8 ván × 48 màn × 4 kiểu người chơi �
 | Giai đoạn | Giỏi (trước → sau) | Phổ thông (trước → sau) | Chỉ chạy theo tiền | Xây ngẫu nhiên |
 |---|---|---|---|---|
 | 1 (màn 1–12) | 27% → **100%** | 25% → **99%** | 0% | 3% |
-| 2 (màn 13–28) | 24% → **86%** | 25% → **79%** | 0% | 0% |
-| 3 (màn 29–48) | 18% → **81%** | 8% → **55%** | 0% | 0% |
+| 2 (màn 13–28) | 30% → **88%** | 30% → **84%** | 0% | 0% |
+| 3 (màn 29–48) | 18% → **81%** | 9% → **55%** | 0% | 0% |
 
 Cột "trước" là `balance_before.json`, bộ tham số ban đầu. Bot giỏi và bot phổ thông biết xây tháp nước, nhà máy nước, trạm xe buýt, tàu điện ngầm, xây dịch vụ công ở chỗ phủ được nhiều dân nhất, thêm chỗ làm khi thất nghiệp cao và mua thêm đất khi hết chỗ. Bot không chỉnh thuế, không bán điện, không dùng nâng cấp mua bằng sao, nên người chơi thật còn nhiều công cụ để bù lại. Bot *chuyên gia* (`--expert`, dùng thêm nghiên cứu, trạm pin, làn xe đạp, trường học, đáp ứng yêu cầu của dân) thắng 100% / 83% / 95% so với 100% / 86% / 82% của bot giỏi (4 ván mỗi màn). Các cột được tạo lại bằng lệnh ở mục 1 (`--runs 8 --compare`).
 

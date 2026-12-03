@@ -1,19 +1,34 @@
 flowchart LR
     RES[Nhà ở] -->|+ dân| POP[Dân số]
     RES -->|− điện| EN[Năng lượng]
+    RES -->|− nước| WA[Nước sạch]
     COM[Thương mại] -->|++ tiền| B[Ngân sách]
-    IND[Nhà máy hóa chất] -->|+++ tiền| B
-    IND -->|++ CO₂, −− lá, + rác| CO2[CO₂ / AQI]
+    COM -->|+ chỗ làm| JOB[Việc làm]
+    IND[Nhà máy] -->|+++ tiền| B
+    IND -->|+ chỗ làm| JOB
+    IND -->|++ CO₂| CO2[CO₂ / AQI]
+    IND -->|làm bẩn nguồn nước| WA
     COAL[Nhiệt điện than] -->|+ điện| EN
     COAL -->|++ CO₂| CO2
     GREEN[Công viên / rừng / đường dạo] -->|hấp thụ CO₂| CO2
     GREEN -->|+ lá, + tiền thuê lân cận| ECO[Điểm lá xanh]
-    REN[Gió / mặt trời] -->|+ điện sạch| EN
+    REN[Gió / mặt trời / thủy điện] -->|+ điện sạch| EN
     REC[Trạm xử lý rác] -->|− rác| W[Rác]
-    CO2 -->|AQI > 100 trừ lá| ECO
-    W -->|trừ lá, giảm vui| ECO
-    EN -->|thiếu điện: thu nhập ×0.5–1| B
-    ECO -->|lá > 0: tiền thuê +25%| B
-    ECO -->|tích lũy lá| UP[Nâng cấp chung cư]
+    REC -->|+ vật liệu| MAT[Vật liệu]
+    WS[Xưởng vật liệu] -->|+ vật liệu| MAT
+    INF[Tháp nước / nhà máy nước] -->|+ nước| WA
+    BUS[Xe buýt / tàu điện] -->|+ sức chứa| TR[Giao thông]
+    POP -->|lượt đi lại| TR
     POP -->|khách hàng| COM
-    ECO & CO2 & EN & W --> HAP[Mức vui] --> POP
+    TR -->|kẹt xe: CO₂ tới +50%| CO2
+    CO2 -->|AQI > 100 trừ lá| ECO
+    W -->|trừ lá| ECO
+    EN -->|thiếu điện: thu nhập ×0.5–1| B
+    ECO -->|thu nhập −30% đến +25%| B
+    ECO -->|tích lũy lá| UP[Nâng cấp, hạng xanh, nghiên cứu]
+    MAT --> UP
+    TAX[Thuế suất 0–20%] -->|thuế cao: thu nhiều| B
+    SVC[Y tế / an ninh] --> HAP
+    TAX -->|thuế cao: kém vui| HAP
+    ECO & CO2 & EN & W & WA & TR & JOB --> HAP[Độ hài lòng]
+    HAP --> POP

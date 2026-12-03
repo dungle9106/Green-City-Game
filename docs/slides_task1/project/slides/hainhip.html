@@ -1,5 +1,5 @@
 <section id="hainhip" data-transition="fade" style="background:#F4F7F0;color:#16302B;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
-<h2 style="font-size:64px;font-weight:700;line-height:1.1">Hai nhịp: khung hình 60 FPS và lượt 5 giây</h2>
+<h2 style="font-size:64px;font-weight:700;line-height:1.1">Hai nhịp: khung hình 60 FPS và lượt 7 giây</h2>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
 <div style="display:flex;flex-direction:column;gap:20px">
 <h3 style="font-size:36px;font-weight:700">Vòng khung hình – <span style="color:#2F7A3B">main.py</span></h3>
@@ -21,8 +21,8 @@
 <p style="font-size:26px;color:#F4F7F0">&#160;&#160;self.acc -= self.turn_s</p>
 <p style="font-size:26px;color:#9FD38A">&#160;&#160;self._advance()&#160;&#160;# City.step()</p>
 </div>
-<p style="font-size:28px;color:#4A5A52;line-height:1.45">Cộng dồn thời gian, đủ 5 giây (turn_seconds trong balance.json) thì sang lượt mới. Tốc độ 0 / 1 / 2 / 4 chỉ nhân vào dt.</p>
+<p style="font-size:28px;color:#4A5A52;line-height:1.45">Cộng dồn thời gian, đủ 7 giây (turn_seconds trong balance.json) thì sang lượt mới. Tốc độ 0 / 1 / 2 / 4 chỉ nhân vào dt.</p>
 </div>
 </div>
-<aside>Game có hai nhịp lồng nhau. Nhịp ngoài là khung hình 60 FPS trong main.py, dùng asyncio để pygbag chạy được trên trình duyệt. Nhịp trong là lượt: PlayScene cộng dồn thời gian, đủ 5 giây thì gọi City.step(). Nhờ tách hai nhịp, hoạt cảnh vẫn mượt trong khi mô phỏng thì đi theo lượt. Tạm dừng chỉ là đặt tốc độ bằng 0.</aside>
+<aside>Game có hai nhịp lồng nhau. Nhịp ngoài là khung hình 60 FPS trong main.py, dùng asyncio để pygbag chạy được trên trình duyệt. Nhịp trong là lượt: PlayScene cộng dồn thời gian, đủ 7 giây thì gọi City.step(). Nhờ tách hai nhịp, hoạt cảnh vẫn mượt trong khi mô phỏng thì đi theo lượt. Tạm dừng chỉ là đặt tốc độ bằng 0.</aside>
 </section>

@@ -5,8 +5,8 @@
 <h3 style="font-size:32px;font-weight:700;color:#2F7A3B">Khó khăn → cách xử lý</h3>
 <p style="font-size:26px;line-height:1.4"><b>pygbag treo trình duyệt</b> vì vòng lặp while → thêm <span style="font-family:'JetBrains Mono', 'Courier New', monospace">await asyncio.sleep(0)</span></p>
 <p style="font-size:26px;line-height:1.4"><b>Bấm chuột chọn sai ô</b> trên lưới isometric → dùng công thức nghịch đảo, làm tròn đúng</p>
-<p style="font-size:26px;line-height:1.4"><b>Lượt 3 giây quá gấp</b> → tăng lên 5 giây, thêm tạm dừng và tua nhanh</p>
-<p style="font-size:26px;line-height:1.4"><b>Server tắt làm game đứng</b> → gọi API chờ tối đa 1 giây, lỗi thì lưu trên máy</p>
+<p style="font-size:26px;line-height:1.4"><b>Lượt 3 giây quá gấp</b> → tăng lên 7 giây, thêm tạm dừng và tua nhanh</p>
+<p style="font-size:26px;line-height:1.4"><b>Server tắt làm game đứng</b> → gọi API ở luồng nền, lỗi thì lưu trên máy</p>
 <p style="font-size:26px;line-height:1.4"><b>Lỗi tiếng Việt</b> trên Windows → đặt PYTHONUTF8=1, in ra UTF-8</p>
 </div>
 <div style="width:600px;display:flex;flex-direction:column;gap:14px;background:#E6F1E0;padding:40px;border-radius:20px">
@@ -20,5 +20,5 @@
 <p style="font-size:24px;line-height:1.35"><b>draw.io</b> – app.diagrams.net</p>
 </div>
 </div>
-<aside>Trong quá trình làm Task 1, nhóm gặp năm khó khăn chính. Một là khi chạy bằng pygbag, vòng lặp while chiếm hết luồng làm trình duyệt treo, nhóm sửa bằng cách thêm await asyncio.sleep(0) mỗi khung hình. Hai là bấm chuột hay chọn nhầm ô trên lưới isometric, nhóm dùng công thức đổi ngược tọa độ và làm tròn đúng cách. Ba là lượt 3 giây quá gấp nên tăng lên 5 giây và có thêm tạm dừng, tua nhanh. Bốn là khi server tắt thì game bị đứng, nên mỗi lần gọi API chỉ chờ tối đa 1 giây, lỗi thì lưu trên máy. Năm là tiếng Việt bị lỗi trên Windows, nhóm đặt PYTHONUTF8 bằng 1. Bên phải là các nguồn nhóm tham khảo. Cảm ơn thầy cô và các bạn đã lắng nghe.</aside>
+<aside>Trong quá trình làm Task 1, nhóm gặp năm khó khăn chính. Một là khi chạy bằng pygbag, vòng lặp while chiếm hết luồng làm trình duyệt treo, nhóm sửa bằng cách thêm await asyncio.sleep(0) mỗi khung hình. Hai là bấm chuột hay chọn nhầm ô trên lưới isometric, nhóm dùng công thức đổi ngược tọa độ và làm tròn đúng cách. Ba là lượt 3 giây quá gấp nên tăng lên 7 giây và có thêm tạm dừng, tua nhanh. Bốn là khi server tắt thì game bị đứng, nên API được gọi ở luồng nền, lỗi thì lưu trên máy. Năm là tiếng Việt bị lỗi trên Windows, nhóm đặt PYTHONUTF8 bằng 1. Bên phải là các nguồn nhóm tham khảo. Cảm ơn thầy cô và các bạn đã lắng nghe.</aside>
 </section>
