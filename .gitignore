@@ -5,3 +5,7 @@ server/greencity.db
 build/
 /screenshots/
 replays/
+.env
+.env.*
+.neon
+node_modules/

@@ -23,21 +23,41 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    subgraph Client["Client – Python + Pygame (pygame-ce)"]
-      M[main.py<br/>asyncio loop] --> EN[game/engine.py<br/>Game, cảm ứng, chuyển màn hình]
-      EN --> SC[game/scenes/<br/>menu, màn chơi, tổng kết, tạo màn…]
-      SC --> R[game/render*.py, art*.py<br/>đồ họa isometric]
-      SC --> C[game/city.py<br/>mô phỏng theo lượt]
-      C --> P[policies.py<br/>events.py]
-      C --> SO[society.py<br/>thuế, việc làm, dịch vụ công]
-      C --> T[tech.py<br/>citizens.py]
-      SC --> S[storage.py, savegame.py<br/>lưu tiến độ, ván dở]
-      SC --> RP[share.py, replay.py<br/>thách đấu, phát lại]
-      SC --> ON[online.py<br/>gọi server ở luồng nền]
+    subgraph G0["Game: Python + pygame-ce, cùng mã nguồn cho máy tính và trình duyệt"]
+      main["main.py<br/>vòng lặp asyncio"]
+      eng["engine.py (app.py nhập lại)<br/>lớp Game: khung hình, chuyển màn hình, cảm ứng, tự lưu"]
+      sc["scenes/<br/>menus, modes, play (hud, overlays), editor, summary, social, settings"]
+      nd["Nội dung chơi<br/>levels, scenarios<br/>run, custom, netzero<br/>achievements<br/>advisor, coach"]
+      ht["Hiển thị, âm thanh<br/>render*, art*, overlays<br/>ui, gfx, display<br/>audio<br/>i18n, access"]
+      loi["Lõi mô phỏng<br/>city.py<br/>policies, events<br/>society, tech<br/>citizens, perks"]
+      luu["Lưu và kết nối<br/>storage, savegame<br/>share, replay<br/>online (luồng nền<br/>trên máy tính)"]
+      cfg["config.py + data/balance.json<br/>tham số cân bằng nằm ngoài code"]
+      sav["Tiến độ trên máy<br/>file JSON / localStorage"]
     end
-    Client -- pygbag --> WEB[WebAssembly<br/>trình duyệt]
-    ON -- REST JSON --> API[FastAPI<br/>server/app.py]
-    API --> DB[(PostgreSQL / SQLite)]
+    subgraph G1["Máy chủ xếp hạng"]
+      api["server/app.py<br/>FastAPI: điểm, xếp hạng,<br/>mã chia sẻ"]
+      db["server/db.py<br/>truy vấn SQL"]
+      pg["PostgreSQL / SQLite<br/>chọn theo DATABASE_URL"]
+    end
+    web["GitHub Actions + pygbag → GitHub Pages<br/>đóng gói WebAssembly, chạy trên trình duyệt"]
+    tool["tools/, tests/, game/bots.py<br/>bot mô phỏng cân bằng, kiểm thử tự động"]
+    main --> eng
+    eng --> sc
+    sc --> nd
+    sc --> ht
+    sc --> loi
+    sc --> luu
+    ht --> loi
+    luu --> loi
+    nd --> cfg
+    ht --> cfg
+    loi --> cfg
+    luu --> sav
+    luu -->|REST| api
+    api --> db
+    db --> pg
+    G0 -->|đẩy code lên nhánh main| web
+    tool -->|gọi thẳng lõi| loi
 ```
 
 ## T2 – Sơ đồ quan hệ giữa các chỉ số

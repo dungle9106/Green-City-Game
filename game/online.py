@@ -2,7 +2,7 @@
 
 Địa chỉ server: biến môi trường GREENCITY_API > "api_url" trong data/online.json > http://127.0.0.1:8000.
 Máy tính: mọi yêu cầu chạy ở luồng nền (không làm khựng game), kết quả đọc qua đối tượng Request.
-Web (pygbag): dùng XMLHttpRequest của trình duyệt.
+Web (pygbag): dùng XMLHttpRequest bất đồng bộ của trình duyệt, mỗi lần đọc req.done là một lần hỏi "xong chưa".
 
     req = online.leaderboard("daily:20261130")
     ... mỗi khung hình: if req.done: dùng req.result (hoặc req.error)
@@ -16,7 +16,7 @@ from .config import DATA_DIR
 
 IS_WEB = sys.platform == "emscripten"
 OFFLINE = False          # kiểm thử đặt True để không gọi mạng
-TIMEOUT = 5.0
+TIMEOUT = 75.0           # gói miễn phí của Render ngủ khi rảnh, lần gọi đầu có thể mất gần một phút
 
 
 def _configured_url():
@@ -40,39 +40,42 @@ def is_remote():
     return not any(h in API_URL for h in ("127.0.0.1", "localhost"))
 
 
+_web_keep = []          # giữ yêu cầu trên web để trình duyệt không hủy khi nơi gọi bỏ qua kết quả
+
+
 class Request:
     """Kết quả một yêu cầu: done (xong chưa), ok, result (JSON), error (thông báo)."""
 
     def __init__(self):
-        self.done = False
+        self._done = False
+        self._xhr = None            # chỉ dùng trên web
         self.ok = False
         self.result = None
         self.error = ""
 
     def _finish(self, ok, result=None, error=""):
         self.ok, self.result, self.error = ok, result, error
-        self.done = True
+        self._done = True
+
+    @property
+    def done(self):
+        if not self._done and self._xhr is not None and int(self._xhr.readyState) == 4:
+            xhr, self._xhr = self._xhr, None
+            _complete(self, lambda: _decode(int(xhr.status), str(xhr.responseText)))
+        return self._done
 
 
-def _http(method, path, payload):
-    url = API_URL + path
-    body = json.dumps(payload).encode("utf-8") if payload is not None else None
-    if IS_WEB:
-        import platform as pf          # pygbag: platform.window là đối tượng window của trình duyệt
-        xhr = pf.window.XMLHttpRequest.new()
-        xhr.open(method, url, False)
-        xhr.setRequestHeader("Content-Type", "application/json")
-        xhr.send(body.decode("utf-8") if body else None)
-        status, text = int(xhr.status), str(xhr.responseText)
-    else:
-        import urllib.error
-        import urllib.request
-        req = urllib.request.Request(url, data=body, method=method, headers={"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                status, text = r.status, r.read().decode("utf-8")
-        except urllib.error.HTTPError as e:
-            status, text = e.code, e.read().decode("utf-8", "replace")
+def _complete(req, fn):
+    """Chạy fn rồi ghi kết quả hoặc lỗi vào req."""
+    try:
+        req._finish(True, fn())
+    except Exception as e:          # mạng lỗi, server tắt, JSON hỏng…
+        req._finish(False, error=str(e) if isinstance(e, RuntimeError) else "không kết nối được server")
+
+
+def _decode(status, text):
+    if status == 0:                 # trình duyệt báo 0 khi không tới được server
+        raise OSError("không có phản hồi")
     data = json.loads(text) if text else None
     if status >= 400:
         detail = data.get("detail") if isinstance(data, dict) else None
@@ -80,22 +83,43 @@ def _http(method, path, payload):
     return data
 
 
+def _send_web(req, method, path, payload):
+    import platform as pf          # pygbag: platform.window là đối tượng window của trình duyệt
+    xhr = pf.window.eval("new XMLHttpRequest()")      # XMLHttpRequest.new() không có trong pygbag
+    xhr.open(method, API_URL + path, True)
+    xhr.timeout = int(TIMEOUT * 1000)
+    xhr.setRequestHeader("Content-Type", "application/json")
+    xhr.send(json.dumps(payload) if payload is not None else None)
+    req._xhr = xhr
+    _web_keep.append(xhr)
+    del _web_keep[:-16]
+
+
+def _http(method, path, payload):
+    url = API_URL + path
+    body = json.dumps(payload).encode("utf-8") if payload is not None else None
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(url, data=body, method=method, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            status, text = r.status, r.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        status, text = e.code, e.read().decode("utf-8", "replace")
+    return _decode(status, text)
+
+
 def _run(method, path, payload=None):
     req = Request()
     if OFFLINE:
         req._finish(False, error="ngoại tuyến")
-        return req
-
-    def work():
+    elif IS_WEB:
         try:
-            req._finish(True, _http(method, path, payload))
-        except Exception as e:          # mạng lỗi, server tắt, JSON hỏng…
-            msg = str(e) if isinstance(e, RuntimeError) else "không kết nối được server"
-            req._finish(False, error=msg)
-    if IS_WEB:
-        work()
+            _send_web(req, method, path, payload)
+        except Exception:
+            req._finish(False, error="không kết nối được server")
     else:
-        threading.Thread(target=work, daemon=True).start()
+        threading.Thread(target=_complete, args=(req, lambda: _http(method, path, payload)), daemon=True).start()
     return req
 
 

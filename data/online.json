@@ -1,4 +1,4 @@
 {
- "api_url": "",
+ "api_url": "https://greencity-api-3kao.onrender.com",
  "_ghi_chu": "Địa chỉ server bảng xếp hạng sau khi deploy, ví dụ https://greencity-api.onrender.com . Để trống = dùng http://127.0.0.1:8000 (server chạy trên máy). Biến môi trường GREENCITY_API được ưu tiên hơn file này."
 }

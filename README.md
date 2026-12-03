@@ -17,7 +17,7 @@ python main.py
 | Chơi game | `python main.py` |
 | Demo Task 1 – chạy 5 lượt liên tiếp (in chỉ số ra terminal) | `python tools/simulate.py --demo 5` |
 | Demo Task 4 – mô phỏng hàng trăm ván, so sánh trước/sau khi chỉnh | `python tools/simulate.py --runs 8 --compare data/balance_before.json data/balance.json` |
-| Chạy kiểm thử tự động (106 bài, ~33 giây, không cần cài thêm) | `python tests/run_all.py` (hoặc `python -m pytest tests` nếu đã cài pytest) |
+| Chạy kiểm thử tự động (107 bài, ~33 giây, không cần cài thêm) | `python tests/run_all.py` (hoặc `python -m pytest tests` nếu đã cài pytest) |
 | Kiểm tra mã: tên chưa định nghĩa, import thừa, lỗi cú pháp | `python tools/check_code.py` |
 | Đo độ phủ kiểm thử (Python 3.12+, không cần cài gói) | `python tools/coverage_lite.py` (thêm `--missing city` để xem dòng chưa chạy) |
 | Đo độ phủ bản dịch tiếng Anh | `python tools/i18n_audit.py` |
@@ -27,7 +27,7 @@ python main.py
 | Server dự phòng (không cần cài gì) | `python -m server.dev_server` (thêm `--host 0.0.0.0 --port 9000` nếu cần) |
 | Build bản web (WebAssembly) | `pip install pygbag` rồi `pygbag .` → mở http://localhost:8000 |
 
-Khi server đang chạy, game tự gửi kết quả lên `http://127.0.0.1:8000` ở luồng nền (không làm khựng game). Đổi địa chỉ bằng `"api_url"` trong `data/online.json` hoặc biến môi trường `GREENCITY_API` (biến môi trường được ưu tiên). Xem mục 7 để đưa server lên mạng. Không có server thì game vẫn chơi bình thường, lưu tiến độ vào `save_data.json` (trên web: `localStorage`).
+Game tự gửi kết quả lên server bảng xếp hạng (đang dùng `https://greencity-api-3kao.onrender.com`) mà không làm khựng game. Server chạy gói miễn phí nên sẽ ngủ khi rảnh, lần gọi đầu có thể mất gần một phút. Đổi địa chỉ bằng `"api_url"` trong `data/online.json` hoặc biến môi trường `GREENCITY_API` (biến môi trường được ưu tiên). Xem mục 7 để đưa server lên mạng. Không có server thì game vẫn chơi bình thường, lưu tiến độ vào `save_data.json` (trên web: `localStorage`).
 
 ## 2. Cách chơi
 

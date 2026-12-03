@@ -186,3 +186,19 @@ def test_finished_game_is_stored_as_replay():
     for i in range(REPLAY.KEEP + 3):
         REPLAY.store(p, {"v": 1, "i": i})
     assert len(p["replays"]) == REPLAY.KEEP and p["replays"][-1]["i"] == REPLAY.KEEP + 2
+
+
+def test_web_request_polls_without_blocking():
+    """Bản web: req.done chỉ hỏi trạng thái XMLHttpRequest, không chờ; mất mạng (status 0) là lỗi chứ không phải thành công."""
+    from game import online
+
+    class Xhr:
+        readyState, status, responseText = 1, 0, ""
+    for status, text, ok in ((200, '{"ok": true}', True), (0, "", False), (429, '{"detail": "chậm lại"}', False)):
+        req, xhr = online.Request(), Xhr()
+        req._xhr = xhr
+        assert not req.done
+        xhr.readyState, xhr.status, xhr.responseText = 4, status, text
+        assert req.done and req.ok is ok
+        assert req.result == ({"ok": True} if ok else None)
+    assert req.error == "chậm lại"
