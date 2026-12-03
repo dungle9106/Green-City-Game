@@ -18,24 +18,36 @@ class MenuScene(Scene):
         self.editing = False
         self.dt = 0
         cx = SCREEN_W // 2
-        self.name_rect = pygame.Rect(cx - 160, 300, 320, 44)
+        self.name_rect = pygame.Rect(cx - 150, 212, 300, 40)
         B = ui.Button
         self.resume = game.profile.get("resume")
-        play_btns = [B((cx - 130, 350, 260, 50), "Chơi", lambda: game.goto(LevelSelectScene(game)), (90, 185, 70), 34)]
+        L, W, G = cx - 200, 400, 8                 # cột nút: trái, rộng, khe
+        half = (W - G) // 2
+        py = 300 if self.resume else 282           # có ván dở thì chừa một dòng nhắc
+        play_btns = [B((L, py, W, 58), "Chơi", lambda: game.goto(LevelSelectScene(game)), (90, 185, 70), 36)]
         if self.resume:
-            play_btns = [B((cx - 130, 350, 127, 50), "Chơi", lambda: game.goto(LevelSelectScene(game)), (90, 185, 70), 28),
-                    B((cx + 3, 350, 127, 50), "Tiếp tục", game.resume, (230, 150, 50), 26)]
+            play_btns = [B((L, py, half, 58), "Chơi", lambda: game.goto(LevelSelectScene(game)), (90, 185, 70), 32),
+                         B((L + half + G, py, half, 58), "Tiếp tục", game.resume, (230, 150, 50), 30)]
+        y = py + 96                                # nhóm "Chế độ chơi"
+        self.sections = [("Chế độ chơi", y - 18)]
         from . import editor
-        self.buttons = play_btns + [
-            B((cx - 130, 408, 127, 42), "Tự do", lambda: game.goto(modes.SandboxScene(game)), (110, 160, 90), 24),
-            B((cx + 3, 408, 127, 42), "Thử thách ngày", lambda: game.goto(modes.DailyScene(game)), (220, 120, 60), 20),
-            B((cx - 130, 458, 127, 42), "Kịch bản", lambda: game.goto(modes.ScenarioScene(game)), (40, 130, 150), 24),
-            B((cx + 3, 458, 127, 42), "Hành trình", lambda: game.goto(modes.RunScene(game)), (150, 90, 190), 22),
-            B((cx - 130, 508, 260, 42), "Tạo màn của bạn", lambda: game.goto(editor.CustomScene(game)), (60, 140, 160), 26),
-            B((cx - 130, 558, 127, 42), "Nâng cấp", lambda: game.goto(UpgradeScene(game)), (60, 165, 150), 22),
-            B((cx + 3, 558, 127, 42), "Thành tựu", lambda: game.goto(AchievementScene(game)), (230, 160, 50), 22),
-            B((cx - 130, 608, 127, 42), "Xếp hạng", lambda: game.goto(LeaderboardScene(game)), (70, 150, 220), 22),
-            B((cx + 3, 608, 127, 42), "Hướng dẫn", lambda: game.goto(HelpScene(game)), (150, 120, 200), 22),
+        modes_btns = [
+            B((L, y, half, 42), "Tự do", lambda: game.goto(modes.SandboxScene(game)), (110, 160, 90), 23),
+            B((L + half + G, y, half, 42), "Thử thách ngày", lambda: game.goto(modes.DailyScene(game)), (220, 120, 60), 21),
+            B((L, y + 50, half, 42), "Kịch bản", lambda: game.goto(modes.ScenarioScene(game)), (40, 130, 150), 23),
+            B((L + half + G, y + 50, half, 42), "Hành trình", lambda: game.goto(modes.RunScene(game)), (150, 90, 190), 23),
+            B((L, y + 100, W, 42), "Tạo màn của bạn", lambda: game.goto(editor.CustomScene(game)), (60, 140, 160), 23),
+        ]
+        y += 178                                   # hàng tính năng phụ
+        self.sections.append(("Khác", y - 18))
+        q = (W - 3 * G) // 4
+        extra = [B((L + i * (q + G), y, q, 40), lab, fn, col, 18) for i, (lab, fn, col) in enumerate((
+            ("Nâng cấp", lambda: game.goto(UpgradeScene(game)), (60, 165, 150)),
+            ("Thành tựu", lambda: game.goto(AchievementScene(game)), (230, 160, 50)),
+            ("Xếp hạng", lambda: game.goto(LeaderboardScene(game)), (70, 150, 220)),
+            ("Hướng dẫn", lambda: game.goto(HelpScene(game)), (150, 120, 200))))]
+        self.panel_rect = pygame.Rect(cx - 236, 48, 472, y + 40 + 28 - 48)
+        self.buttons = play_btns + modes_btns + extra + [
             B((SCREEN_W - 486, 16, 150, 36), "Cài đặt", lambda: game.goto(settings.SettingsScene(game)), (120, 130, 150), 19),
         ] + sound_buttons(game, 16, SCREEN_W - 328)
 
@@ -70,23 +82,40 @@ class MenuScene(Scene):
     def update(self, dt):
         self.dt = dt
 
+    def _chip(self, s, x, y, icon, msg):
+        """Viên thông tin bo tròn (sao, thành tựu); trả về bề rộng."""
+        w = ui.font(19).size(msg)[0] + 44
+        ui.rrect(s, pygame.Rect(x, y - 15, w, 30), (255, 255, 255), 15, 1, (190, 205, 180))
+        ui.draw_icon(s, icon, x + 17, y, 9)
+        ui.text(s, msg, (x + 32, y), 19, (60, 75, 60), "midleft")
+        return w
+
     def draw(self, s):
         self.game.backdrop.draw(s, self.dt)
-        ui.panel(s, pygame.Rect(SCREEN_W // 2 - 260, 60, 520, 612), (240, 248, 235), 225, 22, (90, 150, 80))
-        title_banner(s, "GREEN CITY", 125, 84)
-        ui.text(s, "Quản lý & quy hoạch đô thị xanh bền vững – Nhóm 10", (SCREEN_W // 2, 178), 24, (50, 90, 50), "center")
-        st = storage.total_stars(self.game.profile)
-        ui.draw_icon(s, "star", SCREEN_W // 2 - 70, 222, 13)
-        ui.text(s, "%d / 144 sao   •   %d / %d thành tựu" % (st, len(self.game.profile["achievements"]),
-                                                              len(ACH.ACHIEVEMENTS)),
-                (SCREEN_W // 2 - 50, 222), 22, (70, 80, 70), "midleft")
+        cx = SCREEN_W // 2
+        ui.panel(s, self.panel_rect, (240, 248, 235), 230, 24, (90, 150, 80))
+        title_banner(s, "GREEN CITY", 104, 80)
+        for side in (-1, 1):                       # lá trang trí hai bên tiêu đề
+            ui.draw_leaf(s, cx + side * 205, 104, 15, (110, 200, 80))
+        p = self.game.profile
+        chips = [("star", "%d / 144 sao" % storage.total_stars(p)),
+                 ("goal", "%d / %d thành tựu" % (len(p["achievements"]), len(ACH.ACHIEVEMENTS)))]
+        ws = [ui.font(19).size(m)[0] + 44 for _, m in chips]
+        x = cx - (sum(ws) + 10) // 2
+        for (ic, m), w in zip(chips, ws):
+            self._chip(s, x, 162, ic, m)
+            x += w + 10
+        ui.text(s, "Tên thị trưởng (bấm để sửa)", (cx, 198), 17, (100, 115, 100), "center")
+        ui.rrect(s, self.name_rect, (255, 255, 255), 12, 2, (80, 160, 70) if self.editing else (175, 190, 170))
+        nm = p["name"] + ("|" if self.editing and pygame.time.get_ticks() // 400 % 2 else "")
+        ui.text(s, nm, self.name_rect.center, 26, (40, 50, 40), "center")
         if self.resume:
             ui.text(s, "Ván đang chơi dở: %s • lượt %d" % (self.resume.get("label", ""), self.resume.get("turn", 0)),
-                    (SCREEN_W // 2, 252), 19, (180, 110, 30), "center")
-        ui.text(s, "Tên thị trưởng (bấm để sửa):", (SCREEN_W // 2, 285), 20, (80, 90, 80), "center")
-        ui.rrect(s, self.name_rect, (255, 255, 255), 10, 2, (80, 160, 70) if self.editing else (160, 170, 160))
-        nm = self.game.profile["name"] + ("|" if self.editing and pygame.time.get_ticks() // 400 % 2 else "")
-        ui.text(s, nm, self.name_rect.center, 28, (40, 50, 40), "center")
+                    (cx, 280), 18, (180, 110, 30), "center")
+        for lab, y in self.sections:               # tiêu đề nhóm + gạch mảnh hai bên
+            r = ui.text(s, ui.tr(lab).upper(), (cx, y), 15, (110, 135, 105), "center", raw=True)
+            for x0, x1 in ((cx - 200, r.x - 10), (r.right + 10, cx + 200)):
+                draw.line(s, (190, 210, 185), (x0, y), (x1, y), 1)
         super().draw(s)
 
 

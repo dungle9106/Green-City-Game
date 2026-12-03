@@ -50,8 +50,8 @@ EXACT = {
     "Chơi": "Play", "Tiếp tục": "Continue", "Tự do": "Sandbox", "Thử thách ngày": "Daily",
     "Nâng cấp": "Upgrades", "Thành tựu": "Achievements", "Bảng xếp hạng": "Leaderboard", "Hướng dẫn": "Help",
     "Cài đặt": "Settings", "‹ Menu": "‹ Menu", "‹ Chọn màn": "‹ Levels", "Đóng": "Close",
-    "Quản lý & quy hoạch đô thị xanh bền vững – Nhóm 10": "Plan & manage a sustainable green city – Team 10",
     "Tên thị trưởng (bấm để sửa):": "Mayor name (click to edit):", "Thị trưởng": "Mayor",
+    "Tên thị trưởng (bấm để sửa)": "Mayor name (click to edit)", "Chế độ chơi": "Game modes", "Khác": "More",
     "Chọn màn chơi": "Choose a level", "Thử thách trùm ›": "Boss challenges ›",
     "Phím U: mở khóa tất cả màn (chế độ demo)": "Key U: unlock all levels (demo mode)",
     "Phím U: mở khóa tất cả màn (chế độ demo) – ĐANG BẬT": "Key U: unlock all levels (demo mode) – ON",
@@ -230,6 +230,7 @@ PATTERNS = [
     _p(r"Vùng đất – (.+?): (.+)", lambda m: "Land – %s: %s" % (tr(m.group(1)), tr(m.group(2)))),
     _p(r"Gợi ý: (.+)", lambda m: "Tip: " + tr(m.group(1))),
     # menu
+    _p(r"(\d+) / 144 sao", r"\1 / 144 stars"), _p(r"(\d+) / (\d+) thành tựu", r"\1 / \2 achievements"),
     _p(r"(\d+) / 144 sao   •   (\d+) / (\d+) thành tựu", r"\1 / 144 stars   •   \2 / \3 achievements"),
     _p(r"Ván đang chơi dở: (.+) • lượt (\d+)", lambda m: "Unfinished game: %s • turn %s" % (tr(m.group(1)), m.group(2))),
     _p(r"Thành tựu  (\d+)/(\d+)", r"Achievements  \1/\2"), _p(r"Còn (\d+) sao để dùng", r"\1 stars to spend"),
