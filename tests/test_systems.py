@@ -170,6 +170,18 @@ def test_bot_perk_plan_spends_within_budget():
 
 
 # ------------------------------------------------------------------ lưu trữ
+def test_storage_fixes_mangled_vietnamese_from_web():
+    good = "Thị trưởng – Chế độ Tự do"
+    once = good.encode("utf-8").decode("latin-1")            # "Thá»\x8b trÆ°á»\x9fng…" như trên bản web cũ
+    twice = once.encode("utf-8").decode("latin-1")
+    assert storage.fix_text(once) == good and storage.fix_text(twice) == good
+    for s in (good, "café", "Minh An", "", "50% • lượt 11"):   # chuỗi đúng giữ nguyên
+        assert storage.fix_text(s) == s
+    data = {"name": once, "resume": {"mode": [twice, 3]}, once: True}
+    assert storage.fix_text(data) == {"name": good, "resume": {"mode": [good, 3]}, good: True}
+    assert json.dumps({"name": good}, ensure_ascii=True).isascii()   # dạng ghi vào localStorage
+
+
 def test_storage_file_roundtrip_and_results():
     tmp = os.path.join(tempfile.mkdtemp(), "save.json")
     old = storage.SAVE_PATH

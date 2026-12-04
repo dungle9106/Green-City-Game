@@ -21,12 +21,41 @@ def _default():
             "leaderboard": [], "perks": {}}
 
 
+def _unmangle(s):
+    """Sửa chuỗi tiếng Việt bị đọc nhầm bảng mã ("Thá»‹" → "Thị").
+
+    Bản web cũ ghi chữ có dấu vào localStorage và bị đọc lại sai: mỗi byte UTF-8
+    thành một ký tự Latin-1. Chuỗi đúng (có ký tự ngoài Latin-1, hoặc không phải
+    UTF-8 hợp lệ) thì giữ nguyên.
+    """
+    for _ in range(4):                      # có thể bị hỏng nhiều lớp
+        try:
+            fixed = s.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            break
+        if fixed == s:
+            break
+        s = fixed
+    return s
+
+
+def fix_text(obj):
+    """Áp dụng _unmangle cho mọi chuỗi (cả khóa) trong dữ liệu JSON."""
+    if isinstance(obj, str):
+        return _unmangle(obj)
+    if isinstance(obj, list):
+        return [fix_text(x) for x in obj]
+    if isinstance(obj, dict):
+        return {fix_text(k): fix_text(v) for k, v in obj.items()}
+    return obj
+
+
 def load():
     try:
         if IS_WEB:
             import platform as pf  # pygbag cung cấp module platform.window
             raw = pf.window.localStorage.getItem(KEY)
-            data = json.loads(raw) if raw else None
+            data = fix_text(json.loads(str(raw))) if raw else None
         else:
             with open(SAVE_PATH, encoding="utf-8") as f:
                 data = json.load(f)
@@ -40,7 +69,8 @@ def load():
 
 def save(profile):
     try:
-        raw = json.dumps(profile, ensure_ascii=False)
+        # Trên web chỉ ghi ký tự ASCII (ị…): chuyển chuỗi có dấu qua localStorage làm hỏng bảng mã.
+        raw = json.dumps(profile, ensure_ascii=IS_WEB)
         if IS_WEB:
             import platform as pf
             pf.window.localStorage.setItem(KEY, raw)

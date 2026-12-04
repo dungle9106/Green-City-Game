@@ -61,7 +61,9 @@ class Request:
     def done(self):
         if not self._done and self._xhr is not None and int(self._xhr.readyState) == 4:
             xhr, self._xhr = self._xhr, None
-            _complete(self, lambda: _decode(int(xhr.status), str(xhr.responseText)))
+            # responseText có thể bị đọc nhầm bảng mã như localStorage → sửa lại chữ có dấu
+            from .storage import fix_text
+            _complete(self, lambda: fix_text(_decode(int(xhr.status), str(xhr.responseText))))
         return self._done
 
 
